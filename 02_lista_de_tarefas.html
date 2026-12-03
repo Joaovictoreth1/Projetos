@@ -35,10 +35,16 @@
         function adicionarTarefa() {
             if (input.value.trim() === '') return;
             const li = document.createElement('li');
-            li.innerHTML = `
-                <span onclick="this.parentElement.classList.toggle('concluida')" style="cursor:pointer; flex:1">${input.value}</span>
-                <button class="btn-delete" onclick="this.parentElement.remove()">X</button>
-            `;
+            const texto = document.createElement('span');
+            texto.textContent = input.value.trim();
+            texto.style.cssText = 'cursor:pointer; flex:1';
+            texto.addEventListener('click', () => li.classList.toggle('concluida'));
+            const excluir = document.createElement('button');
+            excluir.className = 'btn-delete';
+            excluir.textContent = 'X';
+            excluir.setAttribute('aria-label', 'Excluir tarefa');
+            excluir.addEventListener('click', () => li.remove());
+            li.append(texto, excluir);
             lista.appendChild(li);
             input.value = '';
         }
