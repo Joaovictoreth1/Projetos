@@ -23,6 +23,10 @@ test('offline bundle is opt-in and serves the catalog, guide and original under 
   await expect(page.locator('#results-status')).toHaveText('1 projeto encontrado');
   await page.getByRole('link', { name: 'Cronômetro', exact: true }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cronômetro.');
+  await page.getByRole('button', { name: 'Carregar prévia' }).click();
+  const preview = page.frameLocator('iframe[title="Prévia: Cronômetro"]');
+  await preview.getByRole('button', { name: 'Iniciar' }).click();
+  await expect(preview.locator('#display')).not.toHaveText('00:00:00');
   await page.getByRole('link', { name: 'Abrir original' }).click();
   await expect(page).toHaveURL(/06_cronometro\.html$/);
   await expect(page.locator('#display')).toHaveText('00:00:00');
