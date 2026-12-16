@@ -2,7 +2,7 @@ import { OFFLINE_FILES, OFFLINE_PREFIX, cachedResource } from './catalog/js/offl
 
 const scope = self.registration.scope;
 const prefix = OFFLINE_PREFIX + new URL(scope).pathname + '-';
-const cacheName = prefix + 'v1';
+const cacheName = prefix + 'v2';
 const resources = OFFLINE_FILES.map((path) => new URL(path, scope).href);
 
 let installing;

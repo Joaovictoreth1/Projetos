@@ -9,6 +9,7 @@
   <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../catalog/css/base.css">
   <link rel="stylesheet" href="../catalog/css/guide.css">
+  <link rel="stylesheet" href="../catalog/css/workbench.css">
   <script type="module" src="../catalog/js/guide.js"></script>
 </head>
 <body>
@@ -20,6 +21,7 @@
     </a>
     <nav aria-label="Principal">
       <a href="../#acervo">Acervo</a>
+      <a href="../comparar.html">Comparar</a>
       <a href="../#laboratorio">Sobre</a>
     </nav>
   </header>
@@ -35,6 +37,8 @@
             <a class="button button-primary" href="../02_lista_de_tarefas.html">Abrir original <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href="#pratica">Passos de prática</a>
             <a class="button button-quiet" href="#preview">Ir à prévia</a>
+            <a class="button button-quiet" href="#bancada">Código e histórico</a>
+            <a class="button button-quiet" href="../comparar.html?left=lista-de-tarefas&amp;right=calculadora">Comparar com Calculadora</a>
           </div>
         </div>
         <div class="guide-art art-checklist" aria-hidden="true">
@@ -87,6 +91,33 @@
               </li>
             </ol>
           </section>
+                  <section aria-labelledby="quiz-title">
+          <p class="eyebrow"><span>06 /</span> Verificação</p>
+          <h2 id="quiz-title">Preveja o resultado</h2>
+          <p>A checagem é feita no navegador. Você pode tentar mais de uma vez.</p>
+          <p class="muted">Ative JavaScript para responder.</p>
+          <form class="quiz" id="quiz-form" hidden>
+            <fieldset>
+              <legend>O que acontece se uma tarefa contiver o texto &lt;b&gt;Estudar&lt;/b&gt;?</legend>
+              <label><input type="radio" name="markup" value="bold"> <span>Estudar aparece em negrito.</span></label>
+              <label><input type="radio" name="markup" value="literal"> <span>Os sinais &lt; e &gt; aparecem como texto.</span></label>
+              <label><input type="radio" name="markup" value="ignored"> <span>A tarefa é descartada.</span></label>
+              <p class="quiz-feedback" data-feedback="markup" hidden></p>
+            </fieldset>
+            <fieldset>
+              <legend>Por que as tarefas somem ao recarregar a página?</legend>
+              <label><input type="radio" name="reload" value="memory"> <span>Existem apenas nos elementos da aba.</span></label>
+              <label><input type="radio" name="reload" value="account"> <span>É necessário entrar em uma conta.</span></label>
+              <label><input type="radio" name="reload" value="completed"> <span>O recarregamento marca tudo como feito.</span></label>
+              <p class="quiz-feedback" data-feedback="reload" hidden></p>
+            </fieldset>
+            <div class="guide-actions">
+              <button class="button button-primary">Conferir respostas</button>
+              <button class="button button-outline" type="reset">Limpar respostas</button>
+            </div>
+            <p data-quiz-status role="status"></p>
+          </form>
+        </section>
         </div>
         <aside class="guide-side" aria-label="Informações do projeto">
           <div class="panel">
@@ -111,6 +142,54 @@
             </ul>
           </div>
         </aside>
+      </div>
+            <div class="workbench" id="bancada">
+        <section id="source-view" aria-labelledby="source-heading">
+          <p class="eyebrow"><span>03 /</span> Código</p>
+          <h2 id="source-heading">Examine o original</h2>
+          <p class="muted">O visualizador mostra texto: não executa o arquivo. A busca localiza termos nas linhas.</p>
+          <a href="../02_lista_de_tarefas.html" download>Baixar arquivo original</a>
+          <button class="button button-outline" type="button" data-source-load hidden>Carregar código</button>
+          <form class="source-toolbar" role="search" aria-label="Linhas do código" hidden>
+            <label>Termo no código <input name="line-search" type="search" maxlength="100"></label>
+            <button class="button button-primary">Localizar</button>
+            <button class="button button-outline" type="button" data-source-previous disabled>Anterior</button>
+            <button class="button button-outline" type="button" data-source-next disabled>Próxima</button>
+          </form>
+          <button class="button button-outline" type="button" data-source-copy hidden>Copiar código</button>
+          <p data-source-status role="status"></p>
+          <pre class="source-code" tabindex="0" aria-label="Código do arquivo original" hidden><code></code></pre>
+        </section>
+        <section aria-labelledby="audit-title">
+          <p class="eyebrow"><span>04 /</span> Inspeção</p>
+          <h2 id="audit-title">Indícios de qualidade</h2>
+          <p class="muted">Leitura estática do arquivo, não uma auditoria completa. Revise com teclado e tecnologia assistiva antes de concluir.</p>
+          <dl class="audit-meta">
+            <div><dt>Linhas</dt><dd>57</dd></div>
+            <div><dt>Elementos lidos</dt><dd>14</dd></div>
+            <div><dt>Idioma declarado</dt><dd>Sim</dd></div>
+            <div><dt>Viewport</dt><dd>Declarado</dd></div>
+          </dl>
+          <details>
+            <summary>Títulos detectados (1)</summary>
+            <ol><li>h2 · linha 24</li></ol>
+          </details>
+          <ul><li>
+            <strong>Evento escrito no HTML</strong> · linha 27
+            <p class="evidence">A ligação com o evento fica no documento. Considere separar a marcação do comportamento.</p>
+            <button class="button button-quiet" type="button" data-source-line="27" hidden>Ver linha 27 no código<span class="sr-only">: Evento escrito no HTML</span></button>
+          </li><li>
+            <strong>Controle sem rótulo explícito encontrado</strong> · linha 26
+            <p class="evidence">A heurística procura label com for e nomes ARIA; confirme se há um label implícito envolvendo o campo.</p>
+            <button class="button button-quiet" type="button" data-source-line="26" hidden>Ver linha 26 no código<span class="sr-only">: Controle sem rótulo explícito encontrado</span></button>
+          </li></ul>
+        </section>
+        <section class="history" aria-labelledby="history-title">
+          <p class="eyebrow"><span>05 /</span> Histórico</p>
+          <h2 id="history-title">Versões no Git</h2>
+          <p class="muted">Até 12 commits do arquivo original, acompanhando renomes registrados. As datas vêm do Git.</p>
+          <ol><li><time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/Joaovictoreth1/Projetos/commit/236c3099b09acb462186f7ec277a1fb3396d67f3">236c3099 — fix(tasks): render task text without parsing html</a></li><li><time datetime="2026-08-16">2026-08-16</time> · <a href="https://github.com/Joaovictoreth1/Projetos/commit/66fed5cda6c52518a8a5f092d480ae2a20d461c3">66fed5cd — Adicionando 10 mini projetos web</a></li></ol>
+        </section>
       </div>
     </article>
   </main>

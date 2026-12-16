@@ -38,13 +38,21 @@ A lista de tarefas não salva alterações após recarregar a página. O gerador
   original não: ele usa fontes, imagens e destinos externos.
 - O catálogo não usa CDN. Sem JavaScript, a busca e as marcações não são
   ativadas, mas os sete guias, links e ilustração local continuam disponíveis.
+- Em cada guia, **Preveja o resultado** tem perguntas com correção na página.
+  **Código e histórico** mostra a fonte original como texto, com cores, linhas,
+  busca e cópia. A inspeção estática cita linhas, mas não substitui um teste
+  manual de acessibilidade. O histórico vem dos commits do arquivo, sem
+  incluir nomes ou e-mails dos autores.
+- **Comparar** abre dois guias em paralelo, mostra os conceitos em comum e
+  permite carregar as duas demos locais separadamente.
 
 ## Desenvolvimento e validação
 
 Edite os dados em `catalog/js/projects.js` ou os modelos em
 `scripts/templates.js`, e regenere o `index.html` e os arquivos em `guias/`.
 As páginas são versionadas para servir diretamente no GitHub Pages, sem um
-build no servidor.
+build no servidor. Use um clone Git completo ao gerar ou verificar as
+páginas: o histórico é calculado com `git log --follow`.
 
 ```sh
 npm ci

@@ -9,6 +9,7 @@
   <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../catalog/css/base.css">
   <link rel="stylesheet" href="../catalog/css/guide.css">
+  <link rel="stylesheet" href="../catalog/css/workbench.css">
   <script type="module" src="../catalog/js/guide.js"></script>
 </head>
 <body>
@@ -20,6 +21,7 @@
     </a>
     <nav aria-label="Principal">
       <a href="../#acervo">Acervo</a>
+      <a href="../comparar.html">Comparar</a>
       <a href="../#laboratorio">Sobre</a>
     </nav>
   </header>
@@ -35,6 +37,8 @@
             <a class="button button-primary" href="../04_gerador_de_senhas.html">Abrir original <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href="#pratica">Passos de prática</a>
             <a class="button button-quiet" href="#preview">Ir à prévia</a>
+            <a class="button button-quiet" href="#bancada">Código e histórico</a>
+            <a class="button button-quiet" href="../comparar.html?left=gerador-de-senhas&amp;right=calculadora">Comparar com Calculadora</a>
           </div>
         </div>
         <div class="guide-art art-range" aria-hidden="true">
@@ -87,6 +91,33 @@
               </li>
             </ol>
           </section>
+                  <section aria-labelledby="quiz-title">
+          <p class="eyebrow"><span>06 /</span> Verificação</p>
+          <h2 id="quiz-title">Preveja o resultado</h2>
+          <p>A checagem é feita no navegador. Você pode tentar mais de uma vez.</p>
+          <p class="muted">Ative JavaScript para responder.</p>
+          <form class="quiz" id="quiz-form" hidden>
+            <fieldset>
+              <legend>Você acabou de gerar 12 caracteres e move o seletor para 30. O texto muda sem clicar em Gerar?</legend>
+              <label><input type="radio" name="length" value="yes"> <span>Sim, imediatamente.</span></label>
+              <label><input type="radio" name="length" value="no"> <span>Não, só o valor indicado pelo seletor muda.</span></label>
+              <label><input type="radio" name="length" value="later"> <span>Sim, após um segundo.</span></label>
+              <p class="quiz-feedback" data-feedback="length" hidden></p>
+            </fieldset>
+            <fieldset>
+              <legend>Por que este gerador não é indicado para criar credenciais?</legend>
+              <label><input type="radio" name="credential" value="special"> <span>Porque inclui caracteres especiais.</span></label>
+              <label><input type="radio" name="credential" value="slider"> <span>Porque usa um seletor HTML.</span></label>
+              <label><input type="radio" name="credential" value="random"> <span>Porque Math.random não foi projetado para segurança criptográfica.</span></label>
+              <p class="quiz-feedback" data-feedback="credential" hidden></p>
+            </fieldset>
+            <div class="guide-actions">
+              <button class="button button-primary">Conferir respostas</button>
+              <button class="button button-outline" type="reset">Limpar respostas</button>
+            </div>
+            <p data-quiz-status role="status"></p>
+          </form>
+        </section>
         </div>
         <aside class="guide-side" aria-label="Informações do projeto">
           <div class="panel">
@@ -111,6 +142,58 @@
             </ul>
           </div>
         </aside>
+      </div>
+            <div class="workbench" id="bancada">
+        <section id="source-view" aria-labelledby="source-heading">
+          <p class="eyebrow"><span>03 /</span> Código</p>
+          <h2 id="source-heading">Examine o original</h2>
+          <p class="muted">O visualizador mostra texto: não executa o arquivo. A busca localiza termos nas linhas.</p>
+          <a href="../04_gerador_de_senhas.html" download>Baixar arquivo original</a>
+          <button class="button button-outline" type="button" data-source-load hidden>Carregar código</button>
+          <form class="source-toolbar" role="search" aria-label="Linhas do código" hidden>
+            <label>Termo no código <input name="line-search" type="search" maxlength="100"></label>
+            <button class="button button-primary">Localizar</button>
+            <button class="button button-outline" type="button" data-source-previous disabled>Anterior</button>
+            <button class="button button-outline" type="button" data-source-next disabled>Próxima</button>
+          </form>
+          <button class="button button-outline" type="button" data-source-copy hidden>Copiar código</button>
+          <p data-source-status role="status"></p>
+          <pre class="source-code" tabindex="0" aria-label="Código do arquivo original" hidden><code></code></pre>
+        </section>
+        <section aria-labelledby="audit-title">
+          <p class="eyebrow"><span>04 /</span> Inspeção</p>
+          <h2 id="audit-title">Indícios de qualidade</h2>
+          <p class="muted">Leitura estática do arquivo, não uma auditoria completa. Revise com teclado e tecnologia assistiva antes de concluir.</p>
+          <dl class="audit-meta">
+            <div><dt>Linhas</dt><dd>50</dd></div>
+            <div><dt>Elementos lidos</dt><dd>17</dd></div>
+            <div><dt>Idioma declarado</dt><dd>Sim</dd></div>
+            <div><dt>Viewport</dt><dd>Declarado</dd></div>
+          </dl>
+          <details>
+            <summary>Títulos detectados (1)</summary>
+            <ol><li>h2 · linha 19</li></ol>
+          </details>
+          <ul><li>
+            <strong>Evento escrito no HTML</strong> · linhas 23, 25, 26
+            <p class="evidence">A ligação com o evento fica no documento. Considere separar a marcação do comportamento.</p>
+            <button class="button button-quiet" type="button" data-source-line="23" hidden>Ver linha 23 no código<span class="sr-only">: Evento escrito no HTML</span></button>
+          </li><li>
+            <strong>Controle sem rótulo explícito encontrado</strong> · linha 23
+            <p class="evidence">A heurística procura label com for e nomes ARIA; confirme se há um label implícito envolvendo o campo.</p>
+            <button class="button button-quiet" type="button" data-source-line="23" hidden>Ver linha 23 no código<span class="sr-only">: Controle sem rótulo explícito encontrado</span></button>
+          </li><li>
+            <strong>Math.random no script</strong> · linha 37
+            <p class="evidence">Serve para exemplos de aleatoriedade, não para credenciais reais.</p>
+            <button class="button button-quiet" type="button" data-source-line="37" hidden>Ver linha 37 no código<span class="sr-only">: Math.random no script</span></button>
+          </li></ul>
+        </section>
+        <section class="history" aria-labelledby="history-title">
+          <p class="eyebrow"><span>05 /</span> Histórico</p>
+          <h2 id="history-title">Versões no Git</h2>
+          <p class="muted">Até 12 commits do arquivo original, acompanhando renomes registrados. As datas vêm do Git.</p>
+          <ol><li><time datetime="2026-08-16">2026-08-16</time> · <a href="https://github.com/Joaovictoreth1/Projetos/commit/66fed5cda6c52518a8a5f092d480ae2a20d461c3">66fed5cd — Adicionando 10 mini projetos web</a></li></ol>
+        </section>
       </div>
     </article>
   </main>

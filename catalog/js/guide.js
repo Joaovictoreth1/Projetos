@@ -1,8 +1,12 @@
 import { projectById } from './projects.js';
 import { browserStorage, createNotebook } from './storage.js';
+import { mountSource } from './source-view.js';
+import { mountQuiz } from './quiz-view.js';
 
 const root = document.querySelector('[data-guide]');
 const project = projectById(root.dataset.guide);
+mountSource(project);
+mountQuiz(project);
 const notebook = createNotebook(browserStorage());
 const save = document.querySelector('#guide-save');
 const progress = document.querySelector('#progress');

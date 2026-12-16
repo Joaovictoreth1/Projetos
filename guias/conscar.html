@@ -9,6 +9,7 @@
   <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../catalog/css/base.css">
   <link rel="stylesheet" href="../catalog/css/guide.css">
+  <link rel="stylesheet" href="../catalog/css/workbench.css">
   <script type="module" src="../catalog/js/guide.js"></script>
 </head>
 <body>
@@ -20,6 +21,7 @@
     </a>
     <nav aria-label="Principal">
       <a href="../#acervo">Acervo</a>
+      <a href="../comparar.html">Comparar</a>
       <a href="../#laboratorio">Sobre</a>
     </nav>
   </header>
@@ -34,6 +36,8 @@
           <div class="guide-actions">
             <a class="button button-primary" href="../conscar-funilaria/index.html">Abrir original <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#bancada">Código e histórico</a>
+            <a class="button button-quiet" href="../comparar.html?left=conscar&amp;right=lista-de-tarefas">Comparar com Lista de tarefas</a>
           </div>
         </div>
         <div class="guide-art art-bodywork" aria-hidden="true">
@@ -86,6 +90,33 @@
               </li>
             </ol>
           </section>
+                  <section aria-labelledby="quiz-title">
+          <p class="eyebrow"><span>06 /</span> Verificação</p>
+          <h2 id="quiz-title">Preveja o resultado</h2>
+          <p>A checagem é feita no navegador. Você pode tentar mais de uma vez.</p>
+          <p class="muted">Ative JavaScript para responder.</p>
+          <form class="quiz" id="quiz-form" hidden>
+            <fieldset>
+              <legend>Alterar a peça selecionada no pré-orçamento envia uma mensagem?</legend>
+              <label><input type="radio" name="quote" value="yes"> <span>Sim, cada clique dispara um contato.</span></label>
+              <label><input type="radio" name="quote" value="no"> <span>Não, muda apenas o resumo na página.</span></label>
+              <label><input type="radio" name="quote" value="mail"> <span>Sim, envia um e-mail em segundo plano.</span></label>
+              <p class="quiz-feedback" data-feedback="quote" hidden></p>
+            </fieldset>
+            <fieldset>
+              <legend>Qual valor descreve a pergunta aberta para tecnologias assistivas?</legend>
+              <label><input type="radio" name="faq" value="expanded"> <span>aria-expanded=&quot;true&quot; no botão.</span></label>
+              <label><input type="radio" name="faq" value="selected"> <span>A cor do painel, sem atributo.</span></label>
+              <label><input type="radio" name="faq" value="hidden"> <span>aria-hidden=&quot;true&quot; no botão.</span></label>
+              <p class="quiz-feedback" data-feedback="faq" hidden></p>
+            </fieldset>
+            <div class="guide-actions">
+              <button class="button button-primary">Conferir respostas</button>
+              <button class="button button-outline" type="reset">Limpar respostas</button>
+            </div>
+            <p data-quiz-status role="status"></p>
+          </form>
+        </section>
         </div>
         <aside class="guide-side" aria-label="Informações do projeto">
           <div class="panel">
@@ -109,6 +140,54 @@
             </ul>
           </div>
         </aside>
+      </div>
+            <div class="workbench" id="bancada">
+        <section id="source-view" aria-labelledby="source-heading">
+          <p class="eyebrow"><span>03 /</span> Código</p>
+          <h2 id="source-heading">Examine o original</h2>
+          <p class="muted">O visualizador mostra texto: não executa o arquivo. A busca localiza termos nas linhas.</p>
+          <a href="../conscar-funilaria/index.html" download>Baixar arquivo original</a>
+          <button class="button button-outline" type="button" data-source-load hidden>Carregar código</button>
+          <form class="source-toolbar" role="search" aria-label="Linhas do código" hidden>
+            <label>Termo no código <input name="line-search" type="search" maxlength="100"></label>
+            <button class="button button-primary">Localizar</button>
+            <button class="button button-outline" type="button" data-source-previous disabled>Anterior</button>
+            <button class="button button-outline" type="button" data-source-next disabled>Próxima</button>
+          </form>
+          <button class="button button-outline" type="button" data-source-copy hidden>Copiar código</button>
+          <p data-source-status role="status"></p>
+          <pre class="source-code" tabindex="0" aria-label="Código do arquivo original" hidden><code></code></pre>
+        </section>
+        <section aria-labelledby="audit-title">
+          <p class="eyebrow"><span>04 /</span> Inspeção</p>
+          <h2 id="audit-title">Indícios de qualidade</h2>
+          <p class="muted">Leitura estática do arquivo, não uma auditoria completa. Revise com teclado e tecnologia assistiva antes de concluir.</p>
+          <dl class="audit-meta">
+            <div><dt>Linhas</dt><dd>1030</dd></div>
+            <div><dt>Elementos lidos</dt><dd>350</dd></div>
+            <div><dt>Idioma declarado</dt><dd>Sim</dd></div>
+            <div><dt>Viewport</dt><dd>Declarado</dd></div>
+          </dl>
+          <details>
+            <summary>Títulos detectados (18)</summary>
+            <ol><li>h1 · linha 506</li><li>h2 · linha 528</li><li>h2 · linha 604</li><li>h3 · linha 612</li><li>h3 · linha 619</li><li>h3 · linha 626</li><li>h3 · linha 633</li><li>h3 · linha 640</li><li>h3 · linha 647</li><li>h2 · linha 659</li><li>h3 · linha 665</li><li>h3 · linha 670</li><li>h3 · linha 675</li><li>h3 · linha 680</li><li>h2 · linha 692</li><li>h2 · linha 730</li><li>h2 · linha 774</li><li>h2 · linha 814</li></ol>
+          </details>
+          <ul><li>
+            <strong>Referência HTTP externa</strong> · linhas 16, 17, 18, 455, 480, 496, 512, 515, 697, 701, 705, 709, 713, 717, 736, 739, 746, 747, 752, 753, 758, 759, 839, 881, 882, 883, 899, 905
+            <p class="evidence">Uma referência externa pode exigir rede. Confira separadamente se é um destino ou um recurso carregado.</p>
+            <button class="button button-quiet" type="button" data-source-line="16" hidden>Ver linha 16 no código<span class="sr-only">: Referência HTTP externa</span></button>
+          </li><li>
+            <strong>Controle sem rótulo explícito encontrado</strong> · linhas 846, 850, 855, 865
+            <p class="evidence">A heurística procura label com for e nomes ARIA; confirme se há um label implícito envolvendo o campo.</p>
+            <button class="button button-quiet" type="button" data-source-line="846" hidden>Ver linha 846 no código<span class="sr-only">: Controle sem rótulo explícito encontrado</span></button>
+          </li></ul>
+        </section>
+        <section class="history" aria-labelledby="history-title">
+          <p class="eyebrow"><span>05 /</span> Histórico</p>
+          <h2 id="history-title">Versões no Git</h2>
+          <p class="muted">Até 12 commits do arquivo original, acompanhando renomes registrados. As datas vêm do Git.</p>
+          <ol><li><time datetime="2026-11-29">2026-11-29</time> · <a href="https://github.com/Joaovictoreth1/Projetos/commit/31377cb2c66e229f27738253d45b3e5446859089">31377cb2 — feat: publish Conscar Funilaria &amp; Pintura website</a></li></ol>
+        </section>
       </div>
     </article>
   </main>

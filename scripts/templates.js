@@ -1,4 +1,5 @@
 import { CATEGORIES, TOPICS, guidePath, projectById } from '../catalog/js/projects.js';
+import { QUIZZES } from '../catalog/js/quizzes.js';
 
 export function escape(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -18,6 +19,7 @@ export function shell({ title, description, prefix = './', kind, body }) {
   <link rel="icon" href="${prefix}catalog/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${prefix}catalog/css/base.css">
   <link rel="stylesheet" href="${prefix}catalog/css/${kind}.css">
+  <link rel="stylesheet" href="${prefix}catalog/css/workbench.css">
   <script type="module" src="${prefix}catalog/js/${kind}.js"></script>
 </head>
 <body>
@@ -29,6 +31,7 @@ export function shell({ title, description, prefix = './', kind, body }) {
     </a>
     <nav aria-label="Principal">
       <a href="${prefix}#acervo">Acervo</a>
+      <a href="${prefix}comparar.html">Comparar</a>
       <a href="${prefix}#laboratorio">Sobre</a>
     </nav>
   </header>
@@ -167,7 +170,100 @@ ${projects.map(projectCard).join('\n')}
   });
 }
 
-export function guide(project) {
+function inspection(project, audit, history) {
+  return `      <div class="workbench" id="bancada">
+        <section id="source-view" aria-labelledby="source-heading">
+          <p class="eyebrow"><span>03 /</span> Código</p>
+          <h2 id="source-heading">Examine o original</h2>
+          <p class="muted">O visualizador mostra texto: não executa o arquivo. A busca localiza termos nas linhas.</p>
+          <a href="../${project.original}" download>Baixar arquivo original</a>
+          <button class="button button-outline" type="button" data-source-load hidden>Carregar código</button>
+          <form class="source-toolbar" role="search" aria-label="Linhas do código" hidden>
+            <label>Termo no código <input name="line-search" type="search" maxlength="100"></label>
+            <button class="button button-primary">Localizar</button>
+            <button class="button button-outline" type="button" data-source-previous disabled>Anterior</button>
+            <button class="button button-outline" type="button" data-source-next disabled>Próxima</button>
+          </form>
+          <button class="button button-outline" type="button" data-source-copy hidden>Copiar código</button>
+          <p data-source-status role="status"></p>
+          <pre class="source-code" tabindex="0" aria-label="Código do arquivo original" hidden><code></code></pre>
+        </section>
+        <section aria-labelledby="audit-title">
+          <p class="eyebrow"><span>04 /</span> Inspeção</p>
+          <h2 id="audit-title">Indícios de qualidade</h2>
+          <p class="muted">Leitura estática do arquivo, não uma auditoria completa. Revise com teclado e tecnologia assistiva antes de concluir.</p>
+          <dl class="audit-meta">
+            <div><dt>Linhas</dt><dd>${audit.lines}</dd></div>
+            <div><dt>Elementos lidos</dt><dd>${audit.elements}</dd></div>
+            <div><dt>Idioma declarado</dt><dd>${audit.hasLanguage ? 'Sim' : 'Não detectado'}</dd></div>
+            <div><dt>Viewport</dt><dd>${audit.hasViewport ? 'Declarado' : 'Não detectado'}</dd></div>
+          </dl>
+          <details>
+            <summary>Títulos detectados (${audit.headings.length})</summary>
+            ${audit.headings.length ? '<ol>' + audit.headings.map(({ level, line }) => `<li>h${level} · linha ${line}</li>`).join('') + '</ol>' : '<p>Nenhum título detectado.</p>'}
+          </details>
+          ${audit.findings.length ? '<ul>' + audit.findings.map(({ label, lines, evidence }) => `<li>
+            <strong>${escape(label)}</strong> · ${lines.length === 1 ? 'linha' : 'linhas'} ${lines.join(', ')}
+            <p class="evidence">${escape(evidence)}</p>
+            <button class="button button-quiet" type="button" data-source-line="${lines[0]}" hidden>Ver linha ${lines[0]} no código<span class="sr-only">: ${escape(label)}</span></button>
+          </li>`).join('') + '</ul>' : '<p>Nenhum indício encontrado pelas regras executadas.</p>'}
+        </section>
+        <section class="history" aria-labelledby="history-title">
+          <p class="eyebrow"><span>05 /</span> Histórico</p>
+          <h2 id="history-title">Versões no Git</h2>
+          <p class="muted">Até 12 commits do arquivo original, acompanhando renomes registrados. As datas vêm do Git.</p>
+          ${history.length ? '<ol>' + history.map(({ hash, date, subject }) => `<li><time datetime="${date}">${date}</time> · <a href="https://github.com/Joaovictoreth1/Projetos/commit/${hash}">${hash.slice(0, 8)} — ${escape(subject)}</a></li>`).join('') + '</ol>' : '<p>Histórico não disponível nesta cópia.</p>'}
+        </section>
+      </div>`;
+}
+
+function quiz(project) {
+  return `        <section aria-labelledby="quiz-title">
+          <p class="eyebrow"><span>06 /</span> Verificação</p>
+          <h2 id="quiz-title">Preveja o resultado</h2>
+          <p>A checagem é feita no navegador. Você pode tentar mais de uma vez.</p>
+          <p class="muted">Ative JavaScript para responder.</p>
+          <form class="quiz" id="quiz-form" hidden>
+${QUIZZES[project.id].map(({ id, prompt, options }) => `            <fieldset>
+              <legend>${escape(prompt)}</legend>
+${options.map(([value, label]) => `              <label><input type="radio" name="${id}" value="${value}"> <span>${escape(label)}</span></label>`).join('\n')}
+              <p class="quiz-feedback" data-feedback="${id}" hidden></p>
+            </fieldset>`).join('\n')}
+            <div class="guide-actions">
+              <button class="button button-primary">Conferir respostas</button>
+              <button class="button button-outline" type="reset">Limpar respostas</button>
+            </div>
+            <p data-quiz-status role="status"></p>
+          </form>
+        </section>`;
+}
+
+export function comparison(projects) {
+  const options = projects.map(({ id, name }) => `<option value="${id}">${escape(name)}</option>`).join('\n');
+  return shell({
+    title: 'Comparar projetos — Projetos',
+    description: 'Compare conceitos e abra duas demonstrações locais em paralelo.',
+    kind: 'compare',
+    body: `    <div class="wrap comparison-wrap">
+      <section class="comparison" aria-labelledby="comparison-title">
+        <p class="eyebrow">Bancada / Comparação</p>
+        <h1 id="comparison-title">Compare dois projetos<em>.</em></h1>
+        <p>Veja o que as duas demos têm em comum, o que muda e como cada uma funciona. As prévias só carregam quando você pede.</p>
+        <form class="comparison-form" id="comparison-form" hidden>
+          <label>Primeiro projeto <select name="left"><option value="">Escolha</option>${options}</select></label>
+          <label>Segundo projeto <select name="right"><option value="">Escolha</option>${options}</select></label>
+          <button class="button button-primary">Comparar agora</button>
+          <button class="button button-outline" id="comparison-swap" type="button">Trocar ordem</button>
+        </form>
+        <noscript><p>Ative JavaScript para comparar ou <a href="./#acervo">abra os guias no acervo</a>.</p></noscript>
+        <p id="comparison-status" role="status"></p>
+        <div id="comparison-grid" class="comparison-grid"></div>
+      </section>
+    </div>`,
+  });
+}
+
+export function guide(project, audit, history = []) {
   const previous = projectById(project.connections[0]);
   const next = projectById(project.connections[1]);
   const title = escape(project.name);
@@ -186,6 +282,8 @@ export function guide(project) {
           <div class="guide-actions">
             <a class="button button-primary" href="../${project.original}">Abrir original <span aria-hidden="true">↗</span></a>
             <a class="button button-outline" href="#pratica">Passos de prática</a>${project.external ? '' : '\n            <a class="button button-quiet" href="#preview">Ir à prévia</a>'}
+            ${audit ? '<a class="button button-quiet" href="#bancada">Código e histórico</a>' : '<span hidden></span>'}
+            <a class="button button-quiet" href="../comparar.html?left=${project.id}&amp;right=${project.connections[0]}">Comparar com ${escape(previous.name)}</a>
           </div>
         </div>
         <div class="guide-art art-${project.cue}" aria-hidden="true">
@@ -222,6 +320,7 @@ ${project.checks.map((check) => `              <li>
               </li>`).join('\n')}
             </ol>
           </section>
+          ${quiz(project)}
         </div>
         <aside class="guide-side" aria-label="Informações do projeto">
           <div class="panel">
@@ -248,6 +347,7 @@ ${project.checks.map((check) => `              <li>
           </div>
         </aside>
       </div>
+      ${audit ? inspection(project, audit, history) : ''}
     </article>`,
   });
 }

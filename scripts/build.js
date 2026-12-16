@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PROJECTS, CATEGORIES, TOPICS, guidePath } from '../catalog/js/projects.js';
-import { catalog, guide } from './templates.js';
+import { catalog, comparison, guide } from './templates.js';
+import { inspect, historyFor } from './audit.js';
 
 const root = new URL('../', import.meta.url);
 const checking = process.argv.includes('--check');
@@ -24,8 +25,11 @@ for (const project of PROJECTS) {
   assert.ok(project.connections.every((id) => id !== project.id && PROJECTS.some((entry) => entry.id === id)));
 }
 
-const files = new Map([['index.html', catalog(PROJECTS)]]);
-for (const project of PROJECTS) files.set(guidePath(project), guide(project));
+const files = new Map([['index.html', catalog(PROJECTS)], ['comparar.html', comparison(PROJECTS)]]);
+for (const project of PROJECTS) {
+  const source = readFileSync(new URL(project.original, root), 'utf8');
+  files.set(guidePath(project), guide(project, inspect(source), historyFor(root, project.original)));
+}
 
 for (const [path, contents] of files) {
   const target = new URL(path, root);
