@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Inicie a contagem, pause e zere. Ao contrário do relógio digital, o visor mostra a duração desde o início.">
+  <title>Cronômetro — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <link rel="stylesheet" href="../catalog/css/workbench.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../comparar.html">Comparar</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="cronometro">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Cronômetro</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 06</span> Utilitários</p>
+          <h1>Cronômetro<em>.</em></h1>
+          <p class="guide-summary">Inicie a contagem, pause e zere. Ao contrário do relógio digital, o visor mostra a duração desde o início.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../06_cronometro.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#preview">Ir à prévia</a>
+            <a class="button button-quiet" href="#bancada">Código e histórico</a>
+            <a class="button button-quiet" href="../comparar.html?left=cronometro&amp;right=relogio-digital">Comparar com Relógio digital</a>
+          </div>
+        </div>
+        <div class="guide-art art-timer" aria-hidden="true">
+          <span class="card-index">PROJETO / 06</span><strong>00:00:00</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>A contagem usa um intervalo de um segundo; pausar preserva o valor e zerar devolve o visor a 00:00:00.</p>
+            <p class="warning"><strong>Limite do original:</strong> O intervalo depende do agendamento do navegador. Abas em segundo plano podem atrasar a contagem; não use para medições precisas.</p>
+            <dl class="controls">
+              <div><dt>Iniciar</dt><dd>Ativa a contagem se ela não estiver rodando.</dd></div>
+              <div><dt>Pausar</dt><dd>Suspende as atualizações sem limpar o visor.</dd></div>
+              <div><dt>Zerar</dt><dd>Para a contagem e reinicia os três contadores.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Comece pelo zero</h3>
+                <p><strong>Ação:</strong> Abra a página e clique em Iniciar, mantendo a aba em primeiro plano.</p>
+                <p><strong>O que esperar:</strong> O visor avança em segundos a partir de 00:00:00.</p>
+                <details><summary>Por que isso acontece?</summary><p>O contador é atualizado por um intervalo, não pela hora atual.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="start"> Conferi esta etapa<span class="sr-only">: Comece pelo zero</span></label>
+              </li>
+              <li>
+                <h3>Retome do mesmo ponto</h3>
+                <p><strong>Ação:</strong> Pause depois de alguns segundos, espere e depois inicie outra vez.</p>
+                <p><strong>O que esperar:</strong> O visor permanece fixo durante a pausa e volta a avançar a partir do valor anterior.</p>
+                <details><summary>Por que isso acontece?</summary><p>Parar o intervalo não altera os valores que já foram contados.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="pause"> Conferi esta etapa<span class="sr-only">: Retome do mesmo ponto</span></label>
+              </li>
+              <li>
+                <h3>Zere durante a contagem</h3>
+                <p><strong>Ação:</strong> Com o contador em andamento, clique em Zerar e espere mais um segundo.</p>
+                <p><strong>O que esperar:</strong> O visor volta a 00:00:00 e não volta a avançar sozinho.</p>
+                <details><summary>Por que isso acontece?</summary><p>Zerar combina dois efeitos: cancelar o intervalo e limpar as variáveis.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="reset"> Conferi esta etapa<span class="sr-only">: Zere durante a contagem</span></label>
+              </li>
+            </ol>
+          </section>
+                  <section aria-labelledby="quiz-title">
+          <p class="eyebrow"><span>06 /</span> Verificação</p>
+          <h2 id="quiz-title">Preveja o resultado</h2>
+          <p>A checagem é feita no navegador. Você pode tentar mais de uma vez.</p>
+          <p class="muted">Ative JavaScript para responder.</p>
+          <form class="quiz" id="quiz-form" hidden>
+            <fieldset>
+              <legend>O visor mostra 00:00:05 ao pausar. O que acontece no primeiro segundo após Iniciar?</legend>
+              <label><input type="radio" name="restart" value="zero"> <span>O visor começa em zero.</span></label>
+              <label><input type="radio" name="restart" value="device"> <span>O visor usa a hora atual do aparelho.</span></label>
+              <label><input type="radio" name="restart" value="six"> <span>O visor avança para 00:00:06.</span></label>
+              <p class="quiz-feedback" data-feedback="restart" hidden></p>
+            </fieldset>
+            <fieldset>
+              <legend>Depois de pressionar Zerar enquanto o contador roda, ele volta a avançar sozinho?</legend>
+              <label><input type="radio" name="reset" value="no"> <span>Não. Zerar também para o intervalo.</span></label>
+              <label><input type="radio" name="reset" value="yes"> <span>Sim. O mesmo intervalo continua.</span></label>
+              <label><input type="radio" name="reset" value="when"> <span>Apenas quando muda o minuto.</span></label>
+              <p class="quiz-feedback" data-feedback="reset" hidden></p>
+            </fieldset>
+            <div class="guide-actions">
+              <button class="button button-primary">Conferir respostas</button>
+              <button class="button button-outline" type="reset">Limpar respostas</button>
+            </div>
+            <p data-quiz-status role="status"></p>
+          </form>
+        </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 06</p>
+            <h2>Tempo decorrido</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=time#acervo">Tempo</a></li><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=state#acervo">Estado</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>A prévia abre somente quando solicitada. Ela não tem acesso aos salvos do catálogo nem abre novas janelas.</p>
+            <button class="button button-outline" id="preview-toggle" type="button" aria-expanded="false" aria-controls="preview-host" hidden>Carregar prévia</button>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./relogio-digital.html">Relógio digital</a></li>
+              <li><a href="./jogo-da-velha.html">Jogo da velha</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+            <div class="workbench" id="bancada">
+        <section id="source-view" aria-labelledby="source-heading">
+          <p class="eyebrow"><span>03 /</span> Código</p>
+          <h2 id="source-heading">Examine o original</h2>
+          <p class="muted">O visualizador mostra texto: não executa o arquivo. A busca localiza termos nas linhas.</p>
+          <a href="../06_cronometro.html" download>Baixar arquivo original</a>
+          <button class="button button-outline" type="button" data-source-load hidden>Carregar código</button>
+          <form class="source-toolbar" role="search" aria-label="Linhas do código" hidden>
+            <label>Termo no código <input name="line-search" type="search" maxlength="100"></label>
+            <button class="button button-primary">Localizar</button>
+            <button class="button button-outline" type="button" data-source-previous disabled>Anterior</button>
+            <button class="button button-outline" type="button" data-source-next disabled>Próxima</button>
+          </form>
+          <button class="button button-outline" type="button" data-source-copy hidden>Copiar código</button>
+          <p data-source-status role="status"></p>
+          <pre class="source-code" tabindex="0" aria-label="Código do arquivo original" hidden><code></code></pre>
+        </section>
+        <section aria-labelledby="audit-title">
+          <p class="eyebrow"><span>04 /</span> Inspeção</p>
+          <h2 id="audit-title">Indícios de qualidade</h2>
+          <p class="muted">Leitura estática do arquivo, não uma auditoria completa. Revise com teclado e tecnologia assistiva antes de concluir.</p>
+          <dl class="audit-meta">
+            <div><dt>Linhas</dt><dd>61</dd></div>
+            <div><dt>Elementos lidos</dt><dd>14</dd></div>
+            <div><dt>Idioma declarado</dt><dd>Sim</dd></div>
+            <div><dt>Viewport</dt><dd>Declarado</dd></div>
+          </dl>
+          <details>
+            <summary>Títulos detectados (0)</summary>
+            <p>Nenhum título detectado.</p>
+          </details>
+          <ul><li>
+            <strong>Evento escrito no HTML</strong> · linhas 21, 22, 23
+            <p class="evidence">A ligação com o evento fica no documento. Considere separar a marcação do comportamento.</p>
+            <button class="button button-quiet" type="button" data-source-line="21" hidden>Ver linha 21 no código<span class="sr-only">: Evento escrito no HTML</span></button>
+          </li><li>
+            <strong>Intervalo periódico</strong> · linha 39
+            <p class="evidence">O navegador pode atrasar atualizações em segundo plano.</p>
+            <button class="button button-quiet" type="button" data-source-line="39" hidden>Ver linha 39 no código<span class="sr-only">: Intervalo periódico</span></button>
+          </li></ul>
+        </section>
+        <section class="history" aria-labelledby="history-title">
+          <p class="eyebrow"><span>05 /</span> Histórico</p>
+          <h2 id="history-title">Versões no Git</h2>
+          <p class="muted">Até 12 commits do arquivo original, acompanhando renomes registrados. As datas vêm do Git.</p>
+          <ol><li><time datetime="2026-08-16">2026-08-16</time> · <a href="https://github.com/Joaovictoreth1/Projetos/commit/66fed5cda6c52518a8a5f092d480ae2a20d461c3">66fed5cd — Adicionando 10 mini projetos web</a></li></ol>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

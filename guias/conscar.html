@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Visite a página existente da oficina em São Mateus, com serviços, perguntas frequentes e pré-orçamento.">
+  <title>Conscar Funilaria — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <link rel="stylesheet" href="../catalog/css/workbench.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../comparar.html">Comparar</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="conscar">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Conscar Funilaria</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 07</span> Sites</p>
+          <h1>Conscar Funilaria<em>.</em></h1>
+          <p class="guide-summary">Visite a página existente da oficina em São Mateus, com serviços, perguntas frequentes e pré-orçamento.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../conscar-funilaria/index.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#bancada">Código e histórico</a>
+            <a class="button button-quiet" href="../comparar.html?left=conscar&amp;right=lista-de-tarefas">Comparar com Lista de tarefas</a>
+          </div>
+        </div>
+        <div class="guide-art art-bodywork" aria-hidden="true">
+          <span class="card-index">PROJETO / 07</span><strong>Veículo → serviço → peça</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>O pré-orçamento atualiza um resumo no navegador. Os controles de envio montam mensagens para o WhatsApp.</p>
+            <p class="warning"><strong>Limite do original:</strong> A página original usa imagens, fontes e destinos externos. Ela abre separadamente, não é incorporada nem incluída no pacote offline.</p>
+            <dl class="controls">
+              <div><dt>Pré-orçamento</dt><dd>Escolha tipo de veículo, serviço e peças para conferir o resumo.</dd></div>
+              <div><dt>Perguntas frequentes</dt><dd>Cada pergunta abre ou fecha a resposta associada.</dd></div>
+              <div><dt>Contato</dt><dd>As ações de envio abrem um serviço externo; o catálogo não envia seus dados.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Explore o resumo local</h3>
+                <p><strong>Ação:</strong> No original, altere o veículo e o serviço sem usar o botão de envio.</p>
+                <p><strong>O que esperar:</strong> O resumo muda conforme suas escolhas.</p>
+                <details><summary>Por que isso acontece?</summary><p>É possível atualizar a interface com o estado do formulário antes de enviar qualquer informação.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="summary"> Conferi esta etapa<span class="sr-only">: Explore o resumo local</span></label>
+              </li>
+              <li>
+                <h3>Abra uma pergunta frequente</h3>
+                <p><strong>Ação:</strong> Navegue até a seção de perguntas e ative uma delas.</p>
+                <p><strong>O que esperar:</strong> A resposta correspondente aparece; a mesma pergunta pode ser fechada.</p>
+                <details><summary>Por que isso acontece?</summary><p>O botão comunica o estado aberto também pelo atributo aria-expanded.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="faq"> Conferi esta etapa<span class="sr-only">: Abra uma pergunta frequente</span></label>
+              </li>
+              <li>
+                <h3>Identifique o limite da página</h3>
+                <p><strong>Ação:</strong> Localize um link de WhatsApp sem ativá-lo.</p>
+                <p><strong>O que esperar:</strong> O envio depende de um serviço externo e não acontece durante a simulação.</p>
+                <details><summary>Por que isso acontece?</summary><p>Montar uma mensagem no navegador não é o mesmo que enviar ou registrar um orçamento.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="contact"> Conferi esta etapa<span class="sr-only">: Identifique o limite da página</span></label>
+              </li>
+            </ol>
+          </section>
+                  <section aria-labelledby="quiz-title">
+          <p class="eyebrow"><span>06 /</span> Verificação</p>
+          <h2 id="quiz-title">Preveja o resultado</h2>
+          <p>A checagem é feita no navegador. Você pode tentar mais de uma vez.</p>
+          <p class="muted">Ative JavaScript para responder.</p>
+          <form class="quiz" id="quiz-form" hidden>
+            <fieldset>
+              <legend>Alterar a peça selecionada no pré-orçamento envia uma mensagem?</legend>
+              <label><input type="radio" name="quote" value="yes"> <span>Sim, cada clique dispara um contato.</span></label>
+              <label><input type="radio" name="quote" value="no"> <span>Não, muda apenas o resumo na página.</span></label>
+              <label><input type="radio" name="quote" value="mail"> <span>Sim, envia um e-mail em segundo plano.</span></label>
+              <p class="quiz-feedback" data-feedback="quote" hidden></p>
+            </fieldset>
+            <fieldset>
+              <legend>Qual valor descreve a pergunta aberta para tecnologias assistivas?</legend>
+              <label><input type="radio" name="faq" value="expanded"> <span>aria-expanded=&quot;true&quot; no botão.</span></label>
+              <label><input type="radio" name="faq" value="selected"> <span>A cor do painel, sem atributo.</span></label>
+              <label><input type="radio" name="faq" value="hidden"> <span>aria-hidden=&quot;true&quot; no botão.</span></label>
+              <p class="quiz-feedback" data-feedback="faq" hidden></p>
+            </fieldset>
+            <div class="guide-actions">
+              <button class="button button-primary">Conferir respostas</button>
+              <button class="button button-outline" type="reset">Limpar respostas</button>
+            </div>
+            <p data-quiz-status role="status"></p>
+          </form>
+        </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 07</p>
+            <h2>Página de serviço</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=forms#acervo">Formulários</a></li><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=responsive#acervo">Layout responsivo</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>Esta página usa recursos externos. Abra o original para testar a navegação e o pré-orçamento.</p>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./lista-de-tarefas.html">Lista de tarefas</a></li>
+              <li><a href="./gerador-de-senhas.html">Gerador de senhas</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+            <div class="workbench" id="bancada">
+        <section id="source-view" aria-labelledby="source-heading">
+          <p class="eyebrow"><span>03 /</span> Código</p>
+          <h2 id="source-heading">Examine o original</h2>
+          <p class="muted">O visualizador mostra texto: não executa o arquivo. A busca localiza termos nas linhas.</p>
+          <a href="../conscar-funilaria/index.html" download>Baixar arquivo original</a>
+          <button class="button button-outline" type="button" data-source-load hidden>Carregar código</button>
+          <form class="source-toolbar" role="search" aria-label="Linhas do código" hidden>
+            <label>Termo no código <input name="line-search" type="search" maxlength="100"></label>
+            <button class="button button-primary">Localizar</button>
+            <button class="button button-outline" type="button" data-source-previous disabled>Anterior</button>
+            <button class="button button-outline" type="button" data-source-next disabled>Próxima</button>
+          </form>
+          <button class="button button-outline" type="button" data-source-copy hidden>Copiar código</button>
+          <p data-source-status role="status"></p>
+          <pre class="source-code" tabindex="0" aria-label="Código do arquivo original" hidden><code></code></pre>
+        </section>
+        <section aria-labelledby="audit-title">
+          <p class="eyebrow"><span>04 /</span> Inspeção</p>
+          <h2 id="audit-title">Indícios de qualidade</h2>
+          <p class="muted">Leitura estática do arquivo, não uma auditoria completa. Revise com teclado e tecnologia assistiva antes de concluir.</p>
+          <dl class="audit-meta">
+            <div><dt>Linhas</dt><dd>1030</dd></div>
+            <div><dt>Elementos lidos</dt><dd>350</dd></div>
+            <div><dt>Idioma declarado</dt><dd>Sim</dd></div>
+            <div><dt>Viewport</dt><dd>Declarado</dd></div>
+          </dl>
+          <details>
+            <summary>Títulos detectados (18)</summary>
+            <ol><li>h1 · linha 506</li><li>h2 · linha 528</li><li>h2 · linha 604</li><li>h3 · linha 612</li><li>h3 · linha 619</li><li>h3 · linha 626</li><li>h3 · linha 633</li><li>h3 · linha 640</li><li>h3 · linha 647</li><li>h2 · linha 659</li><li>h3 · linha 665</li><li>h3 · linha 670</li><li>h3 · linha 675</li><li>h3 · linha 680</li><li>h2 · linha 692</li><li>h2 · linha 730</li><li>h2 · linha 774</li><li>h2 · linha 814</li></ol>
+          </details>
+          <ul><li>
+            <strong>Referência HTTP externa</strong> · linhas 16, 17, 18, 455, 480, 496, 512, 515, 697, 701, 705, 709, 713, 717, 736, 739, 746, 747, 752, 753, 758, 759, 839, 881, 882, 883, 899, 905
+            <p class="evidence">Uma referência externa pode exigir rede. Confira separadamente se é um destino ou um recurso carregado.</p>
+            <button class="button button-quiet" type="button" data-source-line="16" hidden>Ver linha 16 no código<span class="sr-only">: Referência HTTP externa</span></button>
+          </li><li>
+            <strong>Controle sem rótulo explícito encontrado</strong> · linhas 846, 850, 855, 865
+            <p class="evidence">A heurística procura label com for e nomes ARIA; confirme se há um label implícito envolvendo o campo.</p>
+            <button class="button button-quiet" type="button" data-source-line="846" hidden>Ver linha 846 no código<span class="sr-only">: Controle sem rótulo explícito encontrado</span></button>
+          </li></ul>
+        </section>
+        <section class="history" aria-labelledby="history-title">
+          <p class="eyebrow"><span>05 /</span> Histórico</p>
+          <h2 id="history-title">Versões no Git</h2>
+          <p class="muted">Até 12 commits do arquivo original, acompanhando renomes registrados. As datas vêm do Git.</p>
+          <ol><li><time datetime="2026-11-29">2026-11-29</time> · <a href="https://github.com/Joaovictoreth1/Projetos/commit/31377cb2c66e229f27738253d45b3e5446859089">31377cb2 — feat: publish Conscar Funilaria &amp; Pintura website</a></li></ol>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

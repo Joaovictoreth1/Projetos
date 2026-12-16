@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Acervo navegável de exercícios HTML, CSS e JavaScript. Compare comportamentos, abra as demonstrações originais e pratique com guias.">
+  <title>Projetos — Pequenas ideias, código real</title>
+  <link rel="icon" href="./catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./catalog/css/base.css">
+  <link rel="stylesheet" href="./catalog/css/home.css">
+  <link rel="stylesheet" href="./catalog/css/workbench.css">
+  <script type="module" src="./catalog/js/home.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="./" aria-label="Projetos, início">
+      <img src="./catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="./#acervo">Acervo</a>
+      <a href="./comparar.html">Comparar</a>
+      <a href="./#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Arquivo de navegador / PT-BR</p>
+        <h1 id="hero-title">Pequenas ideias.<br><em>Código real.</em></h1>
+        <p>Exercícios web que você pode abrir, experimentar e entender. Do clique que insere um número à página que monta um pré-orçamento.</p>
+        <a class="button button-primary" href="#acervo">Explorar o acervo <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-figure" data-scene>
+        <div class="scene-box" aria-hidden="true">
+          <img class="scene-static" src="./catalog/scene.svg" width="640" height="540" alt="" fetchpriority="high">
+        </div>
+        <figcaption><span>FIG. 01</span> Camadas de uma página <span aria-hidden="true">◇</span></figcaption>
+      </figure>
+      <div class="hero-rail" aria-hidden="true"><span>ACERVO / 01—07</span><span>HTML · CSS · JS</span><span>ABERTO PARA EXPLORAR</span></div>
+    </section>
+
+    <section class="catalog wrap" id="acervo" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span>01 /</span> Acervo</p>
+          <h2 id="catalog-title">Escolha um <em>projeto.</em></h2>
+        </div>
+        <p>Filtre pela ideia que quer praticar. Cada guia explica o comportamento observado e leva à página original.</p>
+      </div>
+      <details class="filter-panel" id="filters" open hidden>
+        <summary>Pesquisar e filtrar</summary>
+        <form id="search-form" class="search-form" role="search" aria-label="Projetos">
+          <label class="field field-search">Busca
+            <input type="search" name="q" maxlength="120" placeholder="Ex.: relógio, DOM">
+          </label>
+          <label class="field">Categoria
+            <select name="category"><option value="">Todas</option><option value="utilities">Utilitários</option><option value="productivity">Produtividade</option><option value="games">Jogos</option><option value="sites">Sites</option></select>
+          </label>
+          <label class="field">Conceito
+            <select name="topic"><option value="">Todos</option><option value="events">Eventos</option><option value="dom">DOM</option><option value="time">Tempo</option><option value="state">Estado</option><option value="forms">Formulários</option><option value="random">Aleatoriedade</option><option value="responsive">Layout responsivo</option></select>
+          </label>
+          <label class="field">Ordem
+            <select name="sort"><option value="">Do acervo</option><option value="name">Por nome</option></select>
+          </label>
+          <div class="search-actions">
+            <label class="checkbox"><input type="checkbox" name="saved" value="1"> Só salvos</label>
+            <button class="button button-primary" type="submit">Aplicar</button>
+            <button class="button button-quiet" id="clear" type="button">Limpar filtros</button>
+          </div>
+        </form>
+      </details>
+      <p class="muted results-label" id="results-status" role="status">7 projetos no acervo</p>
+      <div class="empty" id="empty" hidden>
+        <p id="empty-title"></p>
+        <p id="empty-copy"></p>
+        <button class="button button-outline" id="empty-clear" type="button">Ver o acervo completo</button>
+      </div>
+      <ul class="project-grid" id="project-grid">
+<li class="catalog-entry" data-project="calculadora">
+  <article class="project-card">
+    <div class="card-art art-expression" aria-hidden="true">
+      <span class="card-index">P / 01</span>
+      <span class="card-example">7 × 8 = 56</span>
+      <span class="card-corner">◇</span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Utilitários</p>
+      <h3><a href="./guias/calculadora.html">Calculadora</a></h3>
+      <p>Monte uma expressão com os botões e veja como a calculadora transforma uma sequência de cliques em um resultado.</p>
+      <ul class="tags" aria-label="Conceitos"><li>Eventos</li><li>Estado</li></ul>
+      <div class="card-actions">
+        <a class="quiet-link" href="./01_calculadora_simples.html" aria-label="Original: Calculadora">Original <span aria-hidden="true">↗</span></a>
+        <button class="button button-outline save" data-save="calculadora" aria-pressed="false" hidden>Salvar<span class="sr-only"> Calculadora</span></button>
+      </div>
+    </div>
+  </article>
+</li>
+<li class="catalog-entry" data-project="lista-de-tarefas">
+  <article class="project-card">
+    <div class="card-art art-checklist" aria-hidden="true">
+      <span class="card-index">P / 02</span>
+      <span class="card-example">Adicionar → concluir → remover</span>
+      <span class="card-corner">◇</span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Produtividade</p>
+      <h3><a href="./guias/lista-de-tarefas.html">Lista de tarefas</a></h3>
+      <p>Crie tarefas, risque o que concluiu e remova itens. A lista nasce e muda no próprio documento.</p>
+      <ul class="tags" aria-label="Conceitos"><li>Eventos</li><li>DOM</li><li>Estado</li></ul>
+      <div class="card-actions">
+        <a class="quiet-link" href="./02_lista_de_tarefas.html" aria-label="Original: Lista de tarefas">Original <span aria-hidden="true">↗</span></a>
+        <button class="button button-outline save" data-save="lista-de-tarefas" aria-pressed="false" hidden>Salvar<span class="sr-only"> Lista de tarefas</span></button>
+      </div>
+    </div>
+  </article>
+</li>
+<li class="catalog-entry" data-project="relogio-digital">
+  <article class="project-card">
+    <div class="card-art art-clock" aria-hidden="true">
+      <span class="card-index">P / 03</span>
+      <span class="card-example">Horas : minutos : segundos</span>
+      <span class="card-corner">◇</span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Utilitários</p>
+      <h3><a href="./guias/relogio-digital.html">Relógio digital</a></h3>
+      <p>Acompanhe a hora e a data do dispositivo em português. O visor se atualiza automaticamente.</p>
+      <ul class="tags" aria-label="Conceitos"><li>Tempo</li><li>DOM</li></ul>
+      <div class="card-actions">
+        <a class="quiet-link" href="./03_rel_gio_digital.html" aria-label="Original: Relógio digital">Original <span aria-hidden="true">↗</span></a>
+        <button class="button button-outline save" data-save="relogio-digital" aria-pressed="false" hidden>Salvar<span class="sr-only"> Relógio digital</span></button>
+      </div>
+    </div>
+  </article>
+</li>
+<li class="catalog-entry" data-project="gerador-de-senhas">
+  <article class="project-card">
+    <div class="card-art art-range" aria-hidden="true">
+      <span class="card-index">P / 04</span>
+      <span class="card-example">6–30 caracteres</span>
+      <span class="card-corner">◇</span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Utilitários</p>
+      <h3><a href="./guias/gerador-de-senhas.html">Gerador de senhas</a></h3>
+      <p>Explore um seletor de comprimento e a montagem de uma sequência aleatória de caracteres.</p>
+      <ul class="tags" aria-label="Conceitos"><li>Eventos</li><li>Aleatoriedade</li><li>DOM</li></ul>
+      <div class="card-actions">
+        <a class="quiet-link" href="./04_gerador_de_senhas.html" aria-label="Original: Gerador de senhas">Original <span aria-hidden="true">↗</span></a>
+        <button class="button button-outline save" data-save="gerador-de-senhas" aria-pressed="false" hidden>Salvar<span class="sr-only"> Gerador de senhas</span></button>
+      </div>
+    </div>
+  </article>
+</li>
+<li class="catalog-entry" data-project="jogo-da-velha">
+  <article class="project-card">
+    <div class="card-art art-game" aria-hidden="true">
+      <span class="card-index">P / 05</span>
+      <span class="card-example">X e O · 3 × 3</span>
+      <span class="card-corner">◇</span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Jogos</p>
+      <h3><a href="./guias/jogo-da-velha.html">Jogo da velha</a></h3>
+      <p>Jogue X contra O na mesma tela. O exercício verifica linhas, colunas, diagonais e empate.</p>
+      <ul class="tags" aria-label="Conceitos"><li>Eventos</li><li>Estado</li><li>DOM</li></ul>
+      <div class="card-actions">
+        <a class="quiet-link" href="./05_jogo_da_velha.html" aria-label="Original: Jogo da velha">Original <span aria-hidden="true">↗</span></a>
+        <button class="button button-outline save" data-save="jogo-da-velha" aria-pressed="false" hidden>Salvar<span class="sr-only"> Jogo da velha</span></button>
+      </div>
+    </div>
+  </article>
+</li>
+<li class="catalog-entry" data-project="cronometro">
+  <article class="project-card">
+    <div class="card-art art-timer" aria-hidden="true">
+      <span class="card-index">P / 06</span>
+      <span class="card-example">00:00:00</span>
+      <span class="card-corner">◇</span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Utilitários</p>
+      <h3><a href="./guias/cronometro.html">Cronômetro</a></h3>
+      <p>Inicie a contagem, pause e zere. Ao contrário do relógio digital, o visor mostra a duração desde o início.</p>
+      <ul class="tags" aria-label="Conceitos"><li>Tempo</li><li>Eventos</li><li>Estado</li></ul>
+      <div class="card-actions">
+        <a class="quiet-link" href="./06_cronometro.html" aria-label="Original: Cronômetro">Original <span aria-hidden="true">↗</span></a>
+        <button class="button button-outline save" data-save="cronometro" aria-pressed="false" hidden>Salvar<span class="sr-only"> Cronômetro</span></button>
+      </div>
+    </div>
+  </article>
+</li>
+<li class="catalog-entry" data-project="conscar">
+  <article class="project-card">
+    <div class="card-art art-bodywork" aria-hidden="true">
+      <span class="card-index">P / 07</span>
+      <span class="card-example">Veículo → serviço → peça</span>
+      <span class="card-corner">◇</span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">Sites</p>
+      <h3><a href="./guias/conscar.html">Conscar Funilaria</a></h3>
+      <p>Visite a página existente da oficina em São Mateus, com serviços, perguntas frequentes e pré-orçamento.</p>
+      <ul class="tags" aria-label="Conceitos"><li>Formulários</li><li>Eventos</li><li>Layout responsivo</li></ul>
+      <div class="card-actions">
+        <a class="quiet-link" href="./conscar-funilaria/index.html" aria-label="Original: Conscar Funilaria">Original <span aria-hidden="true">↗</span></a>
+        <button class="button button-outline save" data-save="conscar" aria-pressed="false" hidden>Salvar<span class="sr-only"> Conscar Funilaria</span></button>
+      </div>
+    </div>
+  </article>
+</li>
+      </ul>
+      <p class="muted" id="saves-note" hidden>Os salvos são guardados apenas neste navegador.</p>
+    </section>
+
+    <section class="lab wrap" id="laboratorio" aria-labelledby="lab-title">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow"><span>02 /</span> Laboratório</p>
+          <h2 id="lab-title">Abra. Teste. <em>Entenda.</em></h2>
+        </div>
+        <p>O original continua como foi escrito. O catálogo acrescenta contexto, não reescreve os exercícios.</p>
+      </div>
+      <div class="lab-grid">
+        <article>
+          <p class="eyebrow">01 / Guia</p>
+          <h3>Veja o que procurar</h3>
+          <p>Siga uma ação e confira o resultado esperado. Anote o avanço marcando as etapas que você testou.</p>
+        </article>
+        <article>
+          <p class="eyebrow">02 / Demonstração</p>
+          <h3>Teste o código original</h3>
+          <p>Abra uma prévia das demonstrações locais ou vá direto ao arquivo. O site Conscar abre separado.</p>
+        </article>
+        <article id="offline-panel">
+          <p class="eyebrow">03 / Acesso local</p>
+          <h3>Acesse sem conexão</h3>
+          <p id="offline-copy">6 exercícios locais e seus guias podem ser guardados neste navegador. O site Conscar original fica fora do pacote.</p>
+          <button class="button button-outline" id="offline-save" type="button" hidden>Guardar para uso offline</button>
+          <p id="offline-status" role="status"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="./">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="./#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

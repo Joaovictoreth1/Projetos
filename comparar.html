@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Compare conceitos e abra duas demonstrações locais em paralelo.">
+  <title>Comparar projetos — Projetos</title>
+  <link rel="icon" href="./catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./catalog/css/base.css">
+  <link rel="stylesheet" href="./catalog/css/compare.css">
+  <link rel="stylesheet" href="./catalog/css/workbench.css">
+  <script type="module" src="./catalog/js/compare.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="./" aria-label="Projetos, início">
+      <img src="./catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="./#acervo">Acervo</a>
+      <a href="./comparar.html">Comparar</a>
+      <a href="./#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <div class="wrap comparison-wrap">
+      <section class="comparison" aria-labelledby="comparison-title">
+        <p class="eyebrow">Bancada / Comparação</p>
+        <h1 id="comparison-title">Compare dois projetos<em>.</em></h1>
+        <p>Veja o que as duas demos têm em comum, o que muda e como cada uma funciona. As prévias só carregam quando você pede.</p>
+        <form class="comparison-form" id="comparison-form" hidden>
+          <label>Primeiro projeto <select name="left"><option value="">Escolha</option><option value="calculadora">Calculadora</option>
+<option value="lista-de-tarefas">Lista de tarefas</option>
+<option value="relogio-digital">Relógio digital</option>
+<option value="gerador-de-senhas">Gerador de senhas</option>
+<option value="jogo-da-velha">Jogo da velha</option>
+<option value="cronometro">Cronômetro</option>
+<option value="conscar">Conscar Funilaria</option></select></label>
+          <label>Segundo projeto <select name="right"><option value="">Escolha</option><option value="calculadora">Calculadora</option>
+<option value="lista-de-tarefas">Lista de tarefas</option>
+<option value="relogio-digital">Relógio digital</option>
+<option value="gerador-de-senhas">Gerador de senhas</option>
+<option value="jogo-da-velha">Jogo da velha</option>
+<option value="cronometro">Cronômetro</option>
+<option value="conscar">Conscar Funilaria</option></select></label>
+          <button class="button button-primary">Comparar agora</button>
+          <button class="button button-outline" id="comparison-swap" type="button">Trocar ordem</button>
+        </form>
+        <noscript><p>Ative JavaScript para comparar ou <a href="./#acervo">abra os guias no acervo</a>.</p></noscript>
+        <p id="comparison-status" role="status"></p>
+        <div id="comparison-grid" class="comparison-grid"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="./">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="./#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>
