@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Acompanhe a hora e a data do dispositivo em português. O visor se atualiza automaticamente.">
+  <title>Relógio digital — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="relogio-digital">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Relógio digital</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 03</span> Utilitários</p>
+          <h1>Relógio digital<em>.</em></h1>
+          <p class="guide-summary">Acompanhe a hora e a data do dispositivo em português. O visor se atualiza automaticamente.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../03_rel_gio_digital.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#preview">Ir à prévia</a>
+          </div>
+        </div>
+        <div class="guide-art art-clock" aria-hidden="true">
+          <span class="card-index">PROJETO / 03</span><strong>Horas : minutos : segundos</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>A cada atualização o código consulta o relógio do dispositivo e formata hora e data.</p>
+            <p class="warning"><strong>Limite do original:</strong> Não é um relógio sincronizado com uma fonte externa. A hora depende do aparelho e do fuso configurado nele.</p>
+            <dl class="controls">
+              <div><dt>Visor da hora</dt><dd>Mostra hora, minutos e segundos no formato local.</dd></div>
+              <div><dt>Linha da data</dt><dd>Inclui dia da semana, dia do mês, mês e ano.</dd></div>
+              <div><dt>Atualização automática</dt><dd>Não há botão de início ou pausa: basta abrir a página.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Observe três marcações</h3>
+                <p><strong>Ação:</strong> Deixe a aba em primeiro plano e acompanhe os segundos.</p>
+                <p><strong>O que esperar:</strong> A hora muda sem ação manual.</p>
+                <details><summary>Por que isso acontece?</summary><p>O navegador agenda uma atualização periódica, mas a hora exibida vem do dispositivo.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="ticks"> Conferi esta etapa<span class="sr-only">: Observe três marcações</span></label>
+              </li>
+              <li>
+                <h3>Leia a data formatada</h3>
+                <p><strong>Ação:</strong> Compare a data abaixo do visor com a do seu dispositivo.</p>
+                <p><strong>O que esperar:</strong> A data corresponde ao dia local e os nomes aparecem em português.</p>
+                <details><summary>Por que isso acontece?</summary><p>O mesmo objeto Date pode alimentar duas formatações diferentes.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="locale"> Conferi esta etapa<span class="sr-only">: Leia a data formatada</span></label>
+              </li>
+              <li>
+                <h3>Compare com o cronômetro</h3>
+                <p><strong>Ação:</strong> Abra o cronômetro em outra aba e aguarde antes de iniciá-lo.</p>
+                <p><strong>O que esperar:</strong> O relógio mostra a hora atual; o cronômetro começa em zero.</p>
+                <details><summary>Por que isso acontece?</summary><p>Hora do dia e tempo decorrido respondem a perguntas diferentes.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="compare"> Conferi esta etapa<span class="sr-only">: Compare com o cronômetro</span></label>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 03</p>
+            <h2>Hora do dispositivo</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=time#acervo">Tempo</a></li><li><a href="../?topic=dom#acervo">DOM</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>A prévia abre somente quando solicitada. Ela não tem acesso aos salvos do catálogo nem abre novas janelas.</p>
+            <button class="button button-outline" id="preview-toggle" type="button" aria-expanded="false" aria-controls="preview-host" hidden>Carregar prévia</button>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./cronometro.html">Cronômetro</a></li>
+              <li><a href="./calculadora.html">Calculadora</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

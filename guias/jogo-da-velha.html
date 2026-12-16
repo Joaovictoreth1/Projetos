@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Jogue X contra O na mesma tela. O exercício verifica linhas, colunas, diagonais e empate.">
+  <title>Jogo da velha — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="jogo-da-velha">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Jogo da velha</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 05</span> Jogos</p>
+          <h1>Jogo da velha<em>.</em></h1>
+          <p class="guide-summary">Jogue X contra O na mesma tela. O exercício verifica linhas, colunas, diagonais e empate.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../05_jogo_da_velha.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#preview">Ir à prévia</a>
+          </div>
+        </div>
+        <div class="guide-art art-game" aria-hidden="true">
+          <span class="card-index">PROJETO / 05</span><strong>X e O · 3 × 3</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>Uma casa ocupada não recebe outra jogada. Quando a partida termina, reinicie para jogar novamente.</p>
+            <p class="warning"><strong>Limite do original:</strong> É um jogo local na mesma aba. Não tem adversário automático nem multiplayer pela internet; o tabuleiro original usa cliques.</p>
+            <dl class="controls">
+              <div><dt>Casas</dt><dd>Toque em uma casa vazia na vez indicada pelo texto acima do tabuleiro.</dd></div>
+              <div><dt>Aviso de estado</dt><dd>Diz de quem é a vez ou mostra o resultado da partida.</dd></div>
+              <div><dt>Reiniciar</dt><dd>Limpa todas as casas e devolve a primeira jogada ao X.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Confira a alternância</h3>
+                <p><strong>Ação:</strong> Jogue X no centro e tente repetir o toque no centro.</p>
+                <p><strong>O que esperar:</strong> O X permanece intacto e continua sendo a vez de O.</p>
+                <details><summary>Por que isso acontece?</summary><p>O código recusa a jogada quando a posição já contém um símbolo.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="turn"> Conferi esta etapa<span class="sr-only">: Confira a alternância</span></label>
+              </li>
+              <li>
+                <h3>Complete uma linha</h3>
+                <p><strong>Ação:</strong> Reinicie. Alterne X no topo esquerdo, O no centro esquerdo, X no topo central, O no centro, X no topo direito.</p>
+                <p><strong>O que esperar:</strong> O exercício anuncia vitória de X.</p>
+                <details><summary>Por que isso acontece?</summary><p>A linha superior é uma das combinações avaliadas após cada jogada.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="win"> Conferi esta etapa<span class="sr-only">: Complete uma linha</span></label>
+              </li>
+              <li>
+                <h3>Produza um empate</h3>
+                <p><strong>Ação:</strong> Reinicie e use as casas 1, 2, 3, 5, 4, 6, 8, 7, 9, numeradas por linha.</p>
+                <p><strong>O que esperar:</strong> Todas as casas ficam ocupadas sem três símbolos iguais alinhados.</p>
+                <details><summary>Por que isso acontece?</summary><p>Quando não há vitória e não sobra casa vazia, a partida está empatada.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="draw"> Conferi esta etapa<span class="sr-only">: Produza um empate</span></label>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 05</p>
+            <h2>Dois jogadores locais</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=state#acervo">Estado</a></li><li><a href="../?topic=dom#acervo">DOM</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>A prévia abre somente quando solicitada. Ela não tem acesso aos salvos do catálogo nem abre novas janelas.</p>
+            <button class="button button-outline" id="preview-toggle" type="button" aria-expanded="false" aria-controls="preview-host" hidden>Carregar prévia</button>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./lista-de-tarefas.html">Lista de tarefas</a></li>
+              <li><a href="./cronometro.html">Cronômetro</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

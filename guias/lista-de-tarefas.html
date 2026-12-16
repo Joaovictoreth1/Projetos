@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Crie tarefas, risque o que concluiu e remova itens. A lista nasce e muda no próprio documento.">
+  <title>Lista de tarefas — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="lista-de-tarefas">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Lista de tarefas</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 02</span> Produtividade</p>
+          <h1>Lista de tarefas<em>.</em></h1>
+          <p class="guide-summary">Crie tarefas, risque o que concluiu e remova itens. A lista nasce e muda no próprio documento.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../02_lista_de_tarefas.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#preview">Ir à prévia</a>
+          </div>
+        </div>
+        <div class="guide-art art-checklist" aria-hidden="true">
+          <span class="card-index">PROJETO / 02</span><strong>Adicionar → concluir → remover</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>Os itens vivem no DOM da aba; a página não persiste a lista entre recarregamentos.</p>
+            <p class="warning"><strong>Limite do original:</strong> Use anotações descartáveis. O texto da tarefa é clicável no exercício original, mas não é um controle de teclado.</p>
+            <dl class="controls">
+              <div><dt>Campo e Adicionar</dt><dd>Escreva uma tarefa e acione o botão ou pressione Enter.</dd></div>
+              <div><dt>Texto da tarefa</dt><dd>Um clique alterna entre pendente e concluída.</dd></div>
+              <div><dt>Excluir tarefa</dt><dd>O botão X remove a linha selecionada.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Adicione pelo teclado</h3>
+                <p><strong>Ação:</strong> Digite “Revisar anotações” e pressione Enter.</p>
+                <p><strong>O que esperar:</strong> Um item aparece e o campo volta a ficar vazio.</p>
+                <details><summary>Por que isso acontece?</summary><p>O código cria os elementos da nova linha e os insere na lista que já estava na tela.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="enter"> Conferi esta etapa<span class="sr-only">: Adicione pelo teclado</span></label>
+              </li>
+              <li>
+                <h3>Alterne a conclusão</h3>
+                <p><strong>Ação:</strong> Clique duas vezes no texto da tarefa, observando cada passo.</p>
+                <p><strong>O que esperar:</strong> O item é riscado no primeiro clique e fica pendente no segundo.</p>
+                <details><summary>Por que isso acontece?</summary><p>A aparência muda com uma classe CSS; não é necessário recriar a linha.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="complete"> Conferi esta etapa<span class="sr-only">: Alterne a conclusão</span></label>
+              </li>
+              <li>
+                <h3>Verifique a duração dos dados</h3>
+                <p><strong>Ação:</strong> Adicione um item descartável e recarregue apenas a página do exercício.</p>
+                <p><strong>O que esperar:</strong> A lista volta ao estado inicial.</p>
+                <details><summary>Por que isso acontece?</summary><p>O exercício não grava tarefas em armazenamento local, arquivo ou servidor.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="session"> Conferi esta etapa<span class="sr-only">: Verifique a duração dos dados</span></label>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 02</p>
+            <h2>Sessão local</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=dom#acervo">DOM</a></li><li><a href="../?topic=state#acervo">Estado</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>A prévia abre somente quando solicitada. Ela não tem acesso aos salvos do catálogo nem abre novas janelas.</p>
+            <button class="button button-outline" id="preview-toggle" type="button" aria-expanded="false" aria-controls="preview-host" hidden>Carregar prévia</button>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./calculadora.html">Calculadora</a></li>
+              <li><a href="./jogo-da-velha.html">Jogo da velha</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

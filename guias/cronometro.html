@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Inicie a contagem, pause e zere. Ao contrário do relógio digital, o visor mostra a duração desde o início.">
+  <title>Cronômetro — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="cronometro">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Cronômetro</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 06</span> Utilitários</p>
+          <h1>Cronômetro<em>.</em></h1>
+          <p class="guide-summary">Inicie a contagem, pause e zere. Ao contrário do relógio digital, o visor mostra a duração desde o início.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../06_cronometro.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#preview">Ir à prévia</a>
+          </div>
+        </div>
+        <div class="guide-art art-timer" aria-hidden="true">
+          <span class="card-index">PROJETO / 06</span><strong>00:00:00</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>A contagem usa um intervalo de um segundo; pausar preserva o valor e zerar devolve o visor a 00:00:00.</p>
+            <p class="warning"><strong>Limite do original:</strong> O intervalo depende do agendamento do navegador. Abas em segundo plano podem atrasar a contagem; não use para medições precisas.</p>
+            <dl class="controls">
+              <div><dt>Iniciar</dt><dd>Ativa a contagem se ela não estiver rodando.</dd></div>
+              <div><dt>Pausar</dt><dd>Suspende as atualizações sem limpar o visor.</dd></div>
+              <div><dt>Zerar</dt><dd>Para a contagem e reinicia os três contadores.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Comece pelo zero</h3>
+                <p><strong>Ação:</strong> Abra a página e clique em Iniciar, mantendo a aba em primeiro plano.</p>
+                <p><strong>O que esperar:</strong> O visor avança em segundos a partir de 00:00:00.</p>
+                <details><summary>Por que isso acontece?</summary><p>O contador é atualizado por um intervalo, não pela hora atual.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="start"> Conferi esta etapa<span class="sr-only">: Comece pelo zero</span></label>
+              </li>
+              <li>
+                <h3>Retome do mesmo ponto</h3>
+                <p><strong>Ação:</strong> Pause depois de alguns segundos, espere e depois inicie outra vez.</p>
+                <p><strong>O que esperar:</strong> O visor permanece fixo durante a pausa e volta a avançar a partir do valor anterior.</p>
+                <details><summary>Por que isso acontece?</summary><p>Parar o intervalo não altera os valores que já foram contados.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="pause"> Conferi esta etapa<span class="sr-only">: Retome do mesmo ponto</span></label>
+              </li>
+              <li>
+                <h3>Zere durante a contagem</h3>
+                <p><strong>Ação:</strong> Com o contador em andamento, clique em Zerar e espere mais um segundo.</p>
+                <p><strong>O que esperar:</strong> O visor volta a 00:00:00 e não volta a avançar sozinho.</p>
+                <details><summary>Por que isso acontece?</summary><p>Zerar combina dois efeitos: cancelar o intervalo e limpar as variáveis.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="reset"> Conferi esta etapa<span class="sr-only">: Zere durante a contagem</span></label>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 06</p>
+            <h2>Tempo decorrido</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=time#acervo">Tempo</a></li><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=state#acervo">Estado</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>A prévia abre somente quando solicitada. Ela não tem acesso aos salvos do catálogo nem abre novas janelas.</p>
+            <button class="button button-outline" id="preview-toggle" type="button" aria-expanded="false" aria-controls="preview-host" hidden>Carregar prévia</button>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./relogio-digital.html">Relógio digital</a></li>
+              <li><a href="./jogo-da-velha.html">Jogo da velha</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

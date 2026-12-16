@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Visite a página existente da oficina em São Mateus, com serviços, perguntas frequentes e pré-orçamento.">
+  <title>Conscar Funilaria — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="conscar">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Conscar Funilaria</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 07</span> Sites</p>
+          <h1>Conscar Funilaria<em>.</em></h1>
+          <p class="guide-summary">Visite a página existente da oficina em São Mateus, com serviços, perguntas frequentes e pré-orçamento.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../conscar-funilaria/index.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+          </div>
+        </div>
+        <div class="guide-art art-bodywork" aria-hidden="true">
+          <span class="card-index">PROJETO / 07</span><strong>Veículo → serviço → peça</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>O pré-orçamento atualiza um resumo no navegador. Os controles de envio montam mensagens para o WhatsApp.</p>
+            <p class="warning"><strong>Limite do original:</strong> A página original usa imagens, fontes e destinos externos. Ela abre separadamente, não é incorporada nem incluída no pacote offline.</p>
+            <dl class="controls">
+              <div><dt>Pré-orçamento</dt><dd>Escolha tipo de veículo, serviço e peças para conferir o resumo.</dd></div>
+              <div><dt>Perguntas frequentes</dt><dd>Cada pergunta abre ou fecha a resposta associada.</dd></div>
+              <div><dt>Contato</dt><dd>As ações de envio abrem um serviço externo; o catálogo não envia seus dados.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Explore o resumo local</h3>
+                <p><strong>Ação:</strong> No original, altere o veículo e o serviço sem usar o botão de envio.</p>
+                <p><strong>O que esperar:</strong> O resumo muda conforme suas escolhas.</p>
+                <details><summary>Por que isso acontece?</summary><p>É possível atualizar a interface com o estado do formulário antes de enviar qualquer informação.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="summary"> Conferi esta etapa<span class="sr-only">: Explore o resumo local</span></label>
+              </li>
+              <li>
+                <h3>Abra uma pergunta frequente</h3>
+                <p><strong>Ação:</strong> Navegue até a seção de perguntas e ative uma delas.</p>
+                <p><strong>O que esperar:</strong> A resposta correspondente aparece; a mesma pergunta pode ser fechada.</p>
+                <details><summary>Por que isso acontece?</summary><p>O botão comunica o estado aberto também pelo atributo aria-expanded.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="faq"> Conferi esta etapa<span class="sr-only">: Abra uma pergunta frequente</span></label>
+              </li>
+              <li>
+                <h3>Identifique o limite da página</h3>
+                <p><strong>Ação:</strong> Localize um link de WhatsApp sem ativá-lo.</p>
+                <p><strong>O que esperar:</strong> O envio depende de um serviço externo e não acontece durante a simulação.</p>
+                <details><summary>Por que isso acontece?</summary><p>Montar uma mensagem no navegador não é o mesmo que enviar ou registrar um orçamento.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="contact"> Conferi esta etapa<span class="sr-only">: Identifique o limite da página</span></label>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 07</p>
+            <h2>Página de serviço</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=forms#acervo">Formulários</a></li><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=responsive#acervo">Layout responsivo</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>Esta página usa recursos externos. Abra o original para testar a navegação e o pré-orçamento.</p>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./lista-de-tarefas.html">Lista de tarefas</a></li>
+              <li><a href="./gerador-de-senhas.html">Gerador de senhas</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

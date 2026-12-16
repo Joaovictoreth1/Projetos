@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Monte uma expressão com os botões e veja como a calculadora transforma uma sequência de cliques em um resultado.">
+  <title>Calculadora — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="calculadora">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Calculadora</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 01</span> Utilitários</p>
+          <h1>Calculadora<em>.</em></h1>
+          <p class="guide-summary">Monte uma expressão com os botões e veja como a calculadora transforma uma sequência de cliques em um resultado.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../01_calculadora_simples.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#preview">Ir à prévia</a>
+          </div>
+        </div>
+        <div class="guide-art art-expression" aria-hidden="true">
+          <span class="card-index">PROJETO / 01</span><strong>7 × 8 = 56</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>A expressão permanece no visor até ser apagada, substituída pelo resultado ou descartada ao sair da página.</p>
+            <p class="warning"><strong>Limite do original:</strong> O exercício original avalia o conteúdo do visor com eval. Não use esse padrão para interpretar entradas de terceiros.</p>
+            <dl class="controls">
+              <div><dt>Números e operadores</dt><dd>Acrescentam símbolos ao visor. A multiplicação aparece como * e a divisão como /.</dd></div>
+              <div><dt>Del e C</dt><dd>Del remove o último caractere; C limpa tudo.</dd></div>
+              <div><dt>Igual</dt><dd>Avalia a expressão. Uma expressão incompleta produz a mensagem Erro.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Execute uma expressão</h3>
+                <p><strong>Ação:</strong> Toque em 7, *, 8 e =.</p>
+                <p><strong>O que esperar:</strong> O visor mostra 56.</p>
+                <details><summary>Por que isso acontece?</summary><p>Cada clique modifica a string que representa a expressão antes de ela ser avaliada.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="expression"> Conferi esta etapa<span class="sr-only">: Execute uma expressão</span></label>
+              </li>
+              <li>
+                <h3>Corrija um dígito</h3>
+                <p><strong>Ação:</strong> Limpe, toque em 1, 2, Del e 5.</p>
+                <p><strong>O que esperar:</strong> O visor mostra 15, sem calcular nada.</p>
+                <details><summary>Por que isso acontece?</summary><p>Apagar o último símbolo muda o estado do visor, não a regra de cálculo.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="correct"> Conferi esta etapa<span class="sr-only">: Corrija um dígito</span></label>
+              </li>
+              <li>
+                <h3>Compare o erro com um resultado</h3>
+                <p><strong>Ação:</strong> Limpe, toque em 3, + e =.</p>
+                <p><strong>O que esperar:</strong> O visor mostra Erro brevemente e depois volta a ficar vazio.</p>
+                <details><summary>Por que isso acontece?</summary><p>O tratamento de erro existe porque uma expressão pode estar incompleta.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="invalid"> Conferi esta etapa<span class="sr-only">: Compare o erro com um resultado</span></label>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 01</p>
+            <h2>Sessão local</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=state#acervo">Estado</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>A prévia abre somente quando solicitada. Ela não tem acesso aos salvos do catálogo nem abre novas janelas.</p>
+            <button class="button button-outline" id="preview-toggle" type="button" aria-expanded="false" aria-controls="preview-host" hidden>Carregar prévia</button>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./cronometro.html">Cronômetro</a></li>
+              <li><a href="./lista-de-tarefas.html">Lista de tarefas</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>

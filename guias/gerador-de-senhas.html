@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Explore um seletor de comprimento e a montagem de uma sequência aleatória de caracteres.">
+  <title>Gerador de senhas — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="gerador-de-senhas">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Gerador de senhas</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 04</span> Utilitários</p>
+          <h1>Gerador de senhas<em>.</em></h1>
+          <p class="guide-summary">Explore um seletor de comprimento e a montagem de uma sequência aleatória de caracteres.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../04_gerador_de_senhas.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#preview">Ir à prévia</a>
+          </div>
+        </div>
+        <div class="guide-art art-range" aria-hidden="true">
+          <span class="card-index">PROJETO / 04</span><strong>6–30 caracteres</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>O controle aceita comprimentos de 6 a 30 caracteres. Gerar produz uma nova sequência com o tamanho atual.</p>
+            <p class="warning"><strong>Limite do original:</strong> Não use as sequências como credenciais. O código original usa Math.random, que não é um gerador criptográfico.</p>
+            <dl class="controls">
+              <div><dt>Tamanho</dt><dd>O seletor muda o número pedido; a sequência anterior permanece até acionar Gerar Senha.</dd></div>
+              <div><dt>Gerar Senha</dt><dd>Monta outra sequência usando o alfabeto definido no exercício.</dd></div>
+              <div><dt>Copiar</dt><dd>O original pede acesso à área de transferência. O painel incorporado não habilita essa permissão.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Verifique o comprimento mínimo</h3>
+                <p><strong>Ação:</strong> Mova o seletor até 6 e clique em Gerar Senha.</p>
+                <p><strong>O que esperar:</strong> A sequência tem seis caracteres.</p>
+                <details><summary>Por que isso acontece?</summary><p>O valor do seletor determina quantas vezes um caractere é escolhido.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="length"> Conferi esta etapa<span class="sr-only">: Verifique o comprimento mínimo</span></label>
+              </li>
+              <li>
+                <h3>Separe configuração e geração</h3>
+                <p><strong>Ação:</strong> Mude o seletor para 30 sem acionar o botão, depois gere.</p>
+                <p><strong>O que esperar:</strong> O número da legenda muda primeiro; só depois aparece uma sequência mais longa.</p>
+                <details><summary>Por que isso acontece?</summary><p>O evento do seletor atualiza a legenda. A geração é uma ação separada.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="generate"> Conferi esta etapa<span class="sr-only">: Separe configuração e geração</span></label>
+              </li>
+              <li>
+                <h3>Identifique a limitação</h3>
+                <p><strong>Ação:</strong> Leia o aviso do guia e compare o comportamento esperado com o uso em uma conta real.</p>
+                <p><strong>O que esperar:</strong> A saída serve apenas para estudo, não para proteger uma conta.</p>
+                <details><summary>Por que isso acontece?</summary><p>Produzir texto que pareça aleatório não garante imprevisibilidade suficiente para credenciais.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="limits"> Conferi esta etapa<span class="sr-only">: Identifique a limitação</span></label>
+              </li>
+            </ol>
+          </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 04</p>
+            <h2>Exercício demonstrativo</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=random#acervo">Aleatoriedade</a></li><li><a href="../?topic=dom#acervo">DOM</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>A prévia abre somente quando solicitada. Ela não tem acesso aos salvos do catálogo nem abre novas janelas.</p>
+            <button class="button button-outline" id="preview-toggle" type="button" aria-expanded="false" aria-controls="preview-host" hidden>Carregar prévia</button>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./calculadora.html">Calculadora</a></li>
+              <li><a href="./lista-de-tarefas.html">Lista de tarefas</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>
