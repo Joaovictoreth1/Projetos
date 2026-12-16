@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { PROJECTS, guidePath } from '../catalog/js/projects.js';
 
 const prefix = '/Projetos/';
 async function violations(page) {
@@ -78,6 +79,30 @@ test('360 px with per-element doubled text keeps display words whole and labels 
   await expect(page.getByRole('button', { name: 'Salvar no acervo' })).toBeVisible();
   await doubleFonts(page);
   await expectLayout(page);
+});
+
+test('quiz alternatives stay inside all seven guides at 360 px with 200% text', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const project of PROJECTS) {
+    await page.goto(prefix + guidePath(project));
+    await expect(page.locator('#quiz-form')).toBeVisible();
+    const dimensions = await page.evaluate(() => {
+      const nodes = [...document.querySelectorAll('html, body, body *')].filter((element) => element instanceof HTMLElement);
+      const sizes = nodes.map((element) => parseFloat(getComputedStyle(element).fontSize));
+      nodes.forEach((element, index) => { element.style.fontSize = sizes[index] * 2 + 'px'; });
+      return {
+        width: document.documentElement.scrollWidth,
+        right: Math.max(...[...document.querySelectorAll('.quiz legend, .quiz label span')].flatMap((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return [...range.getClientRects()].map(({ right }) => right);
+        })),
+      };
+    });
+    expect(dimensions.width, project.id).toBeLessThanOrEqual(361);
+    expect(dimensions.right, project.id).toBeLessThanOrEqual(361);
+  }
 });
 
 test('reduced motion and no JavaScript both keep the SVG fallback and real navigation', async ({ page, browser, baseURL }) => {

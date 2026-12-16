@@ -116,13 +116,14 @@
   border: 1px solid var(--line);
   border-radius: .55rem;
 }
-.quiz legend { max-inline-size: 100%; font-weight: 700; }
+.quiz legend { max-inline-size: 100%; font-weight: 700; overflow-wrap: anywhere; }
 .quiz label {
   display: flex;
   align-items: start;
   gap: .54em;
   min-block-size: 44px;
 }
+.quiz label span { min-inline-size: 0; overflow-wrap: anywhere; }
 .quiz input {
   accent-color: var(--accent);
   flex: none;
