@@ -54,6 +54,7 @@ update();
 const toggle = document.querySelector('#preview-toggle');
 if (toggle && !project.external) {
   const host = document.querySelector('#preview-host');
+  if (project.id === 'relogio-digital') host.classList.add('clock-frame');
   let frame;
   toggle.hidden = false;
   toggle.addEventListener('click', () => {

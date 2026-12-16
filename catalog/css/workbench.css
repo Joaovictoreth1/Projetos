@@ -159,6 +159,19 @@
   border-radius: .4rem;
   background: #1a1620;
 }
+.clock-frame {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+.clock-frame iframe { min-inline-size: 510px; }
+@supports (zoom: calc(100px / 510px)) {
+  @container (width < 510px) {
+    .clock-frame iframe {
+      inline-size: 510px;
+      zoom: calc(100cqw / 510px);
+    }
+  }
+}
 .compare-card .tags { margin: 0; padding: 0; }
 @media (max-width: 720px) {
   .comparison-grid { grid-template-columns: minmax(0, 1fr); }

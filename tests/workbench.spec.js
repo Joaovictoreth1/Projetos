@@ -130,6 +130,27 @@ test('comparison can share, swap, restore history, and run two independent local
   await expect(page.locator('iframe')).toHaveCount(0);
 });
 
+test('the complete digital time fits inside a narrow guide and comparison preview', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 });
+  for (const [path, button] of [
+    ['guias/relogio-digital.html', 'Carregar prévia'],
+    ['comparar.html?left=relogio-digital&right=cronometro', 'Carregar prévia: Relógio digital'],
+  ]) {
+    await page.goto('/Projetos/' + path);
+    await page.getByRole('button', { name: button, exact: true }).click();
+    const time = page.frameLocator('iframe').locator('#tempo');
+    await expect(time).toBeVisible();
+    expect(await time.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const { left, right } = range.getBoundingClientRect();
+      return left >= 0 && right <= innerWidth;
+    })).toBe(true);
+    const bounds = await page.locator('iframe').boundingBox();
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(360);
+  }
+});
+
 test('comparison omits the mixed-network preview and rejects selecting the same project twice', async ({ page }) => {
   await page.goto(prefix + 'comparar.html?left=conscar&right=jogo-da-velha');
   const conscar = page.locator('.compare-card').filter({ has: page.getByRole('heading', { name: 'Conscar Funilaria' }) });

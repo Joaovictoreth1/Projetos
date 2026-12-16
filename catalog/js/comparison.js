@@ -44,17 +44,21 @@ function card(project) {
   button.type = 'button';
   button.setAttribute('aria-expanded', 'false');
   let frame;
+  const host = project.id === 'relogio-digital' ? node('div') : article;
+  if (host !== article) host.className = 'clock-frame';
   button.addEventListener('click', () => {
     if (frame) {
       frame.remove();
       frame = null;
+      if (host !== article) host.remove();
     } else {
       frame = node('iframe');
       frame.title = 'Comparação: ' + project.name;
       frame.setAttribute('sandbox', 'allow-scripts');
       frame.referrerPolicy = 'no-referrer';
       frame.src = project.original;
-      article.append(frame);
+      host.append(frame);
+      if (host !== article) article.append(host);
     }
     button.setAttribute('aria-expanded', String(Boolean(frame)));
     button.textContent = (frame ? 'Fechar prévia: ' : 'Carregar prévia: ') + project.name;
