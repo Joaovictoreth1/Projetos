@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110e15">
+  <meta name="description" content="Monte uma expressão com os botões e veja como a calculadora transforma uma sequência de cliques em um resultado.">
+  <title>Calculadora — Guia / Projetos</title>
+  <link rel="icon" href="../catalog/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../catalog/css/base.css">
+  <link rel="stylesheet" href="../catalog/css/guide.css">
+  <link rel="stylesheet" href="../catalog/css/workbench.css">
+  <script type="module" src="../catalog/js/guide.js"></script>
+</head>
+<body>
+  <a class="skiplink" href="#principal">Pular para o conteúdo</a>
+  <header class="mast wrap">
+    <a class="brand" href="../" aria-label="Projetos, início">
+      <img src="../catalog/mark.svg" width="36" height="36" alt="">
+      <span>Projetos<span class="accent">.</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="../#acervo">Acervo</a>
+      <a href="../comparar.html">Comparar</a>
+      <a href="../#laboratorio">Sobre</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <article class="guide wrap" data-guide="calculadora">
+      <nav class="crumb" aria-label="Localização"><a href="../#acervo">Acervo</a><span aria-hidden="true">/</span><span aria-current="page">Calculadora</span></nav>
+      <header class="guide-hero">
+        <div>
+          <p class="eyebrow"><span>P / 01</span> Utilitários</p>
+          <h1>Calculadora<em>.</em></h1>
+          <p class="guide-summary">Monte uma expressão com os botões e veja como a calculadora transforma uma sequência de cliques em um resultado.</p>
+          <div class="guide-actions">
+            <a class="button button-primary" href="../01_calculadora_simples.html">Abrir original <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#pratica">Passos de prática</a>
+            <a class="button button-quiet" href="#preview">Ir à prévia</a>
+            <a class="button button-quiet" href="#bancada">Código e histórico</a>
+            <a class="button button-quiet" href="../comparar.html?left=calculadora&amp;right=cronometro">Comparar com Cronômetro</a>
+          </div>
+        </div>
+        <div class="guide-art art-expression" aria-hidden="true">
+          <span class="card-index">PROJETO / 01</span><strong>7 × 8 = 56</strong><span class="card-corner">◇</span>
+        </div>
+      </header>
+      <div class="guide-layout">
+        <div class="guide-content">
+          <section aria-labelledby="reading">
+            <p class="eyebrow"><span>01 /</span> Leitura</p>
+            <h2 id="reading">Como funciona</h2>
+            <p>A expressão permanece no visor até ser apagada, substituída pelo resultado ou descartada ao sair da página.</p>
+            <p class="warning"><strong>Limite do original:</strong> O exercício original avalia o conteúdo do visor com eval. Não use esse padrão para interpretar entradas de terceiros.</p>
+            <dl class="controls">
+              <div><dt>Números e operadores</dt><dd>Acrescentam símbolos ao visor. A multiplicação aparece como * e a divisão como /.</dd></div>
+              <div><dt>Del e C</dt><dd>Del remove o último caractere; C limpa tudo.</dd></div>
+              <div><dt>Igual</dt><dd>Avalia a expressão. Uma expressão incompleta produz a mensagem Erro.</dd></div>
+            </dl>
+          </section>
+          <section aria-labelledby="pratica">
+            <p class="eyebrow"><span>02 /</span> Prática</p>
+            <h2 id="pratica">Teste e observe</h2>
+            <div class="progress-summary" hidden id="progress-box">
+              <label for="progress">Etapas verificadas</label>
+              <progress id="progress" value="0" max="3"></progress>
+              <strong id="progress-count" role="status"></strong>
+              <button id="reset-progress" class="button button-quiet" type="button">Limpar marcações</button>
+            </div>
+            <ol class="practice">
+              <li>
+                <h3>Execute uma expressão</h3>
+                <p><strong>Ação:</strong> Toque em 7, *, 8 e =.</p>
+                <p><strong>O que esperar:</strong> O visor mostra 56.</p>
+                <details><summary>Por que isso acontece?</summary><p>Cada clique modifica a string que representa a expressão antes de ela ser avaliada.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="expression"> Conferi esta etapa<span class="sr-only">: Execute uma expressão</span></label>
+              </li>
+              <li>
+                <h3>Corrija um dígito</h3>
+                <p><strong>Ação:</strong> Limpe, toque em 1, 2, Del e 5.</p>
+                <p><strong>O que esperar:</strong> O visor mostra 15, sem calcular nada.</p>
+                <details><summary>Por que isso acontece?</summary><p>Apagar o último símbolo muda o estado do visor, não a regra de cálculo.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="correct"> Conferi esta etapa<span class="sr-only">: Corrija um dígito</span></label>
+              </li>
+              <li>
+                <h3>Compare o erro com um resultado</h3>
+                <p><strong>Ação:</strong> Limpe, toque em 3, + e =.</p>
+                <p><strong>O que esperar:</strong> O visor mostra Erro brevemente e depois volta a ficar vazio.</p>
+                <details><summary>Por que isso acontece?</summary><p>O tratamento de erro existe porque uma expressão pode estar incompleta.</p></details>
+                <label class="verify" hidden><input type="checkbox" data-step="invalid"> Conferi esta etapa<span class="sr-only">: Compare o erro com um resultado</span></label>
+              </li>
+            </ol>
+          </section>
+                  <section aria-labelledby="quiz-title">
+          <p class="eyebrow"><span>06 /</span> Verificação</p>
+          <h2 id="quiz-title">Preveja o resultado</h2>
+          <p>A checagem é feita no navegador. Você pode tentar mais de uma vez.</p>
+          <p class="muted">Ative JavaScript para responder.</p>
+          <form class="quiz" id="quiz-form" hidden>
+            <fieldset>
+              <legend>Se o visor contiver 2+3*4, qual valor aparece ao pressionar =?</legend>
+              <label><input type="radio" name="precedence" value="twenty"> <span>20</span></label>
+              <label><input type="radio" name="precedence" value="fourteen"> <span>14</span></label>
+              <label><input type="radio" name="precedence" value="nine"> <span>9</span></label>
+              <p class="quiz-feedback" data-feedback="precedence" hidden></p>
+            </fieldset>
+            <fieldset>
+              <legend>O que Del faz antes de você pressionar =?</legend>
+              <label><input type="radio" name="expression" value="undo"> <span>Desfaz toda a expressão.</span></label>
+              <label><input type="radio" name="expression" value="calculate"> <span>Calcula a expressão atual.</span></label>
+              <label><input type="radio" name="expression" value="last"> <span>Remove o último caractere do visor.</span></label>
+              <p class="quiz-feedback" data-feedback="expression" hidden></p>
+            </fieldset>
+            <div class="guide-actions">
+              <button class="button button-primary">Conferir respostas</button>
+              <button class="button button-outline" type="reset">Limpar respostas</button>
+            </div>
+            <p data-quiz-status role="status"></p>
+          </form>
+        </section>
+        </div>
+        <aside class="guide-side" aria-label="Informações do projeto">
+          <div class="panel">
+            <p class="eyebrow">Ficha / 01</p>
+            <h2>Sessão local</h2>
+            <ul class="tags" aria-label="Conceitos"><li><a href="../?topic=events#acervo">Eventos</a></li><li><a href="../?topic=state#acervo">Estado</a></li></ul>
+            <button class="button button-outline" id="guide-save" type="button" aria-pressed="false" hidden>Salvar no acervo</button>
+          </div>
+          <div class="panel preview-panel" id="preview">
+            <p class="eyebrow">Execução</p>
+            <h2>Prévia do projeto</h2>
+            <p>A prévia abre somente quando solicitada. Ela não tem acesso aos salvos do catálogo nem abre novas janelas.</p>
+            <button class="button button-outline" id="preview-toggle" type="button" aria-expanded="false" aria-controls="preview-host" hidden>Carregar prévia</button>
+            <div id="preview-host" hidden></div>
+          </div>
+          <div class="panel related">
+            <p class="eyebrow">Continue</p>
+            <h2>Veja também</h2>
+            <ul>
+              <li><a href="./cronometro.html">Cronômetro</a></li>
+              <li><a href="./lista-de-tarefas.html">Lista de tarefas</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+            <div class="workbench" id="bancada">
+        <section id="source-view" aria-labelledby="source-heading">
+          <p class="eyebrow"><span>03 /</span> Código</p>
+          <h2 id="source-heading">Examine o original</h2>
+          <p class="muted">O visualizador mostra texto: não executa o arquivo. A busca localiza termos nas linhas.</p>
+          <a href="../01_calculadora_simples.html" download>Baixar arquivo original</a>
+          <button class="button button-outline" type="button" data-source-load hidden>Carregar código</button>
+          <form class="source-toolbar" role="search" aria-label="Linhas do código" hidden>
+            <label>Termo no código <input name="line-search" type="search" maxlength="100"></label>
+            <button class="button button-primary">Localizar</button>
+            <button class="button button-outline" type="button" data-source-previous disabled>Anterior</button>
+            <button class="button button-outline" type="button" data-source-next disabled>Próxima</button>
+          </form>
+          <button class="button button-outline" type="button" data-source-copy hidden>Copiar código</button>
+          <p data-source-status role="status"></p>
+          <pre class="source-code" tabindex="0" aria-label="Código do arquivo original" hidden><code></code></pre>
+        </section>
+        <section aria-labelledby="audit-title">
+          <p class="eyebrow"><span>04 /</span> Inspeção</p>
+          <h2 id="audit-title">Indícios de qualidade</h2>
+          <p class="muted">Leitura estática do arquivo, não uma auditoria completa. Revise com teclado e tecnologia assistiva antes de concluir.</p>
+          <dl class="audit-meta">
+            <div><dt>Linhas</dt><dd>60</dd></div>
+            <div><dt>Elementos lidos</dt><dd>29</dd></div>
+            <div><dt>Idioma declarado</dt><dd>Sim</dd></div>
+            <div><dt>Viewport</dt><dd>Declarado</dd></div>
+          </dl>
+          <details>
+            <summary>Títulos detectados (0)</summary>
+            <p>Nenhum título detectado.</p>
+          </details>
+          <ul><li>
+            <strong>Evento escrito no HTML</strong> · linhas 24, 25, 27, 29, 30, 31, 32, 33, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45
+            <p class="evidence">A ligação com o evento fica no documento. Considere separar a marcação do comportamento.</p>
+            <button class="button button-quiet" type="button" data-source-line="24" hidden>Ver linha 24 no código<span class="sr-only">: Evento escrito no HTML</span></button>
+          </li><li>
+            <strong>Controle sem rótulo explícito encontrado</strong> · linha 22
+            <p class="evidence">A heurística procura label com for e nomes ARIA; confirme se há um label implícito envolvendo o campo.</p>
+            <button class="button button-quiet" type="button" data-source-line="22" hidden>Ver linha 22 no código<span class="sr-only">: Controle sem rótulo explícito encontrado</span></button>
+          </li></ul>
+        </section>
+        <section class="history" aria-labelledby="history-title">
+          <p class="eyebrow"><span>05 /</span> Histórico</p>
+          <h2 id="history-title">Versões no Git</h2>
+          <p class="muted">Até 12 commits do arquivo original, acompanhando renomes registrados. As datas vêm do Git.</p>
+          <ol><li><time datetime="2026-08-16">2026-08-16</time> · <a href="https://github.com/Joaovictoreth1/Projetos/commit/66fed5cda6c52518a8a5f092d480ae2a20d461c3">66fed5cd — Adicionando 10 mini projetos web</a></li></ol>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer class="foot wrap">
+    <a class="brand" href="../">Projetos<span class="accent">.</span></a>
+    <p>Exercícios e páginas de navegador.</p>
+    <a href="../#acervo">Voltar ao acervo</a>
+  </footer>
+</body>
+</html>
